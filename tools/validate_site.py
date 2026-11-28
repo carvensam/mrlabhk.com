@@ -95,9 +95,11 @@ for idx in range(1, 32):
 
 app = (ROOT / "assets" / "js" / "app.js").read_text(encoding="utf-8")
 for needle in ['WA_NUMBER = "85246151993"', "encodeURIComponent",
-               "無授權本平台代為 Booking", "plan-detail.html?id="]:
+               "無授權本平台代為 Booking", "plan-detail.html?id=", "showWhatsApp(p)"]:
     if needle not in app:
         errors.append(f"app.js missing expected string: {needle}")
+if "無授權本平台代訂" in app:
+    errors.append("app.js still displays the 無授權本平台代訂 badge")
 
 public_files = PAGES + [
     "assets/js/app.js", "data/plans.js", "data/plans.json", "data/featured.js", "data/items.js",

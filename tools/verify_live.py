@@ -65,6 +65,8 @@ if status != 404:
     errors.append("source txt still public")
 
 featured_text = texts.get("data/featured.js", "")
+if "無授權本平台代訂" in texts.get("assets/js/app.js", ""):
+    errors.append("live app.js still displays the 無授權本平台代訂 badge")
 
 plans = json.loads(Path("data/plans.json").read_text(encoding="utf-8"))
 images = [p["image"] for p in plans]

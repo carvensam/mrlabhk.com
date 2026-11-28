@@ -35,10 +35,13 @@
     return p.imageKind === "poster";
   }
 
+  function showWhatsApp(p) {
+    return p.category === "featured";
+  }
+
   function bookingBadge(p) {
     if (isSourceEnquiry(p)) return '<span class="badge badge--enquiry">優惠查詢</span>';
     if (p.authorised === true) return '<span class="badge badge--auth">可經本平台查詢預約</span>';
-    if (p.authorised === false) return '<span class="badge badge--noauth">無授權本平台代訂</span>';
     return '<span class="badge badge--enquiry">優惠查詢</span>';
   }
 
@@ -46,7 +49,7 @@
     if (isSourceEnquiry(p)) return "可向" + p.centre + "查詢收費、服務地點及預約安排。";
     if (p.authorised === true) return "此計劃由" + p.centre + "提供，可經本平台 WhatsApp 查詢及預約。";
     if (p.authorised === false) return "【" + p.name + "】此體檢中心無授權本平台代為 Booking，請直接聯絡該體檢中心自行預約。";
-    return "請經 WhatsApp 查詢收費、服務地點及預約安排。";
+    return "收費、服務地點及預約安排可向體檢中心查詢。";
   }
 
   function locationSummary(c) {
@@ -163,7 +166,7 @@
         '<div class="price-row"><span class="price-label">' + priceLabel(p) + '</span><span class="price-value">' + esc(money(p)) + "</span></div>" +
         '<div class="card-actions">' +
           '<a class="btn btn--outline btn--small" href="plan-detail.html?id=' + encodeURIComponent(p.id) + '">查看詳情 ' + icon("arrow") + "</a>" +
-          '<a class="btn btn--whatsapp btn--small" href="' + waLink(p) + '" target="_blank" rel="noopener">' + icon("whatsapp") + " WhatsApp 查詢</a>" +
+          (showWhatsApp(p) ? '<a class="btn btn--whatsapp btn--small" href="' + waLink(p) + '" target="_blank" rel="noopener">' + icon("whatsapp") + " WhatsApp 查詢</a>" : "") +
         "</div>" + note +
       "</div></article>";
   }
@@ -193,7 +196,7 @@
         '<p class="meta">' + locationSummary(c) + "</p>" +
         (c.locations.length ? '<ul>' + c.locations.slice(0, 2).map(function (l) {
           return "<li>" + esc(l.name) + '<div class="addr">' + esc(l.address || "地址請向中心查詢") + "</div></li>";
-        }).join("") + "</ul>" : '<p class="meta">請經 WhatsApp 查詢服務地點及時間</p>') +
+        }).join("") + "</ul>" : '<p class="meta">服務地點及時間請向體檢中心查詢</p>') +
         '<a class="text-link" href="centres.html">查看體檢中心列表 ' + icon("arrow") + "</a></article>";
     }).join("");
   }
@@ -304,16 +307,16 @@
           "<h2>適用對象及重點</h2><ul>" + audience + "</ul>" +
           "<h2>檢查內容</h2>" + (exams || "<p>n.a.</p>") +
           (p.medicalNote ? "<h2>醫療提醒</h2><p>" + esc(p.medicalNote) + "</p>" : "") +
-          "<h2>服務地點及時間</h2>" + (locs || "<p>請經 WhatsApp 查詢服務地點及時間</p>") +
+          "<h2>服務地點及時間</h2>" + (locs || (showWhatsApp(p) ? "<p>請經 WhatsApp 查詢服務地點及時間</p>" : "<p>服務地點及時間請向體檢中心查詢</p>")) +
           "<h2>查詢說明</h2><p>收費、檢查項目及服務時間可向體檢中心查詢。</p>" +
           "<p><strong>" + esc(authNote) + "</strong></p>" +
         "</div></div>" +
         '<aside class="detail-side">' +
           '<div class="side-card"><span class="price-label">' + priceLabel(p) + '</span><span class="price-value">' + esc(money(p)) + "</span>" +
-            '<label>WhatsApp 查詢</label>' +
-            '<a class="btn btn--whatsapp btn--block" href="' + waLink(p) + '" target="_blank" rel="noopener">' + icon("whatsapp") + " 帶計劃名稱查詢</a>" +
+            (showWhatsApp(p) ? '<label>WhatsApp 查詢</label>' +
+              '<a class="btn btn--whatsapp btn--block" href="' + waLink(p) + '" target="_blank" rel="noopener">' + icon("whatsapp") + " 帶計劃名稱查詢</a>" : "") +
             '<p style="margin-top:12px">' + esc(authNote) + "</p></div>" +
-          '<div class="side-card notice-card"><h4>查詢提示</h4><p>可按 WhatsApp 查詢收費、服務地點及預約安排。</p></div>' +
+          '<div class="side-card notice-card"><h4>查詢提示</h4><p>' + (showWhatsApp(p) ? "可按 WhatsApp 查詢收費、服務地點及預約安排。" : "收費、服務地點及預約安排可向體檢中心查詢。") + "</p></div>" +
           '<div class="side-card"><h4>快速導覽</h4><p><a class="text-link" href="plans.html">返回全部計劃</a><br><a class="text-link" href="centres.html">體檢中心列表</a><br><a class="text-link" href="about.html">關於我們</a></p></div>' +
         "</aside></div></div>";
   }
@@ -335,7 +338,7 @@
           return "<li><strong>" + esc(l.name) + "</strong><div class=\"addr\">" + esc(l.address || "地址請向中心查詢") +
             (l.hours && l.hours.length ? " · " + esc(l.hours.join("；")) : "") +
             (l.phone ? " · " + esc(l.phone) : "") + "</div></li>";
-        }).join("") + "</ul>" : '<p class="meta">請經 WhatsApp 查詢服務地點及時間</p>') +
+        }).join("") + "</ul>" : '<p class="meta">服務地點及時間請向體檢中心查詢</p>') +
         '<div class="plan-links">' + links + "</div></article>";
     }).join("");
   }

@@ -1,5 +1,15 @@
 # Browser visual QA
 
+## 2026-11-29 — WhatsApp visibility and no-auth badge change
+
+Per the latest instruction, only 化驗所優惠站 / 醫家健康 plans show WhatsApp branding. Since the 醫家 plan has been removed, this means the 5 featured plans (`e01`–`e05`) keep the WhatsApp logo and button; the 48 standard plans no longer show either. The exact badge text `無授權本平台代訂` is no longer displayed anywhere.
+
+- `assets/js/app.js`: added `showWhatsApp(p)` (true only for `category === "featured"`), removed the `無授權本平台代訂` badge branch, made the card and detail WhatsApp buttons conditional, and replaced non-featured WhatsApp enquiry wording with centre-enquiry wording.
+- About, plans, centres and plan-detail copy updated so nothing claims every plan has a WhatsApp button; site-wide platform contact, hero, header and footer links remain.
+- All 7 pages now load `app.js?v=20261129a`.
+- Local QA: `plans.html` keeps exactly 5 plan-card WhatsApp buttons plus header/footer; `plan-detail.html?id=e01` keeps its detail button; `plan-detail.html?id=a01` has only header/footer buttons and neutral enquiry wording; `centres.html` has no per-centre WhatsApp button; 0 console errors; `無授權本平台代訂` appears on none of the checked pages.
+- `tools/validate_site.py`: `pages=7 plans=48 featured=5 images=53`, `errors=0 warnings=0`.
+
 ## 2026-11-27 — post-deploy comprehensive audit
 
 Checked the deployed site again with cache-busting queries after the text-link arrow fix. No files were changed by this audit.
