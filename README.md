@@ -7,15 +7,17 @@
 - `index.html`：首頁
 - `plans.html`：全部體檢計劃（分類篩選及搜尋）
 - `plan-detail.html?id=<plan-id>`：計劃詳情
-- `centres.html`：體檢中心列表（首間為香港生物醫學核心化驗所）
+- `centres.html`：體檢中心列表（共 31 間；首間為香港生物醫學核心化驗所，02 為醫家健康體檢中心，只列中心、暫未提供計劃）
 - `items.html`：體檢項目解說（按分類列出，點擊展開詳細解說）
 - `about.html`：關於我們
 - `partner.html`：加入我們
 - `data/plans.js` / `data/plans.json`：48 個計劃
-- `data/featured.js`：6 個精選優惠
+- `data/featured.js`：5 個精選優惠（E01–E05，各設專屬 WhatsApp 連結）
+- `data/centres.js`：只列於中心列表、暫未提供計劃的中心（醫家健康體檢中心）
+- `data/centre-images.js`：中心名稱對應識別圖（避免列表順序變動造成錯配）
 - `data/items.js`：8 大類共 102 個體檢項目解說
-- `assets/images/`：54 張計劃圖片、logo、中心識別圖及 favicon
-- `assets/css/style.css`、`assets/js/app.js`：網站樣式及共用邏輯
+- `assets/images/`：53 張計劃圖片、logo、中心識別圖及 favicon
+- `assets/css/style.css`、`assets/js/app.js`：網站樣式及共用邏輯（含主頁圖片放大效果）
 - `tools/`：資料處理及驗證工具，包括中心識別圖清單 `logo_sources.json` 及重建腳本 `remake_centre_logos.py`
 
 ## 本機驗證
@@ -23,6 +25,8 @@
 ```bash
 node --check data/featured.js
 node --check data/plans.js
+node --check data/centres.js
+node --check data/centre-images.js
 node --check assets/js/app.js
 python3 tools/validate_site.py
 python3 -m http.server 8123
@@ -42,7 +46,16 @@ DR70 及其他腫瘤指標並非單獨確診或排除癌症的檢查，詳情頁
 
 ## 查詢
 
-對外展示：WhatsApp / 電話：4639 4019；電郵：info@welldonemarketinghk.com。只有精選計劃（E01–E05，化驗所優惠站）的卡面及詳情頁顯示 WhatsApp 標誌與按鈕，連結至 `https://wa.me/85246151993` 並自動帶入計劃名稱；其餘計劃不顯示 WhatsApp 標誌或按鈕，改為提示直接聯絡體檢中心。「無授權本平台代訂」標籤已全面移除。
+對外展示：WhatsApp / 電話：4639 4019；電郵：labtesthk88@gmail.com。
+
+- 主頁右上「WhatsApp 查詢」及首頁主視覺 WhatsApp 按鈕：`https://bit.ly/4CwTmHZ`。
+- 精選計劃（E01–E05）的卡面及詳情頁 WhatsApp 按鈕使用各自專屬連結：
+  - E01：`https://bit.ly/4zZfQz5`
+  - E02：`https://bit.ly/4tvOT45`
+  - E03：`https://bit.ly/4jmMN3r`
+  - E04：`https://bit.ly/48M9UOJ`
+  - E05：`https://bit.ly/4fI70yb`
+- 其餘計劃不顯示 WhatsApp 標誌或按鈕，改為提示直接聯絡體檢中心。「無授權本平台代訂」標籤已全面移除。
 
 ## 部署
 

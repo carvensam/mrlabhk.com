@@ -11,43 +11,182 @@ window.FEATURED_DATA = [
     "price": "HK$1,980",
     "priceValue": 1980,
     "audience": [
-      "男女計劃的超聲波部位不同",
-      "檢查是否適合個人情況，請先向醫護查詢"
+      "18歲或以上人士",
+      "經常熬夜、食外賣、飲酒人士尤其需要定期檢查",
+      "可用醫療券"
     ],
-    "highlight": "腹腔超聲波、男士前列腺／女士子宮及卵巢超聲波、DR70及基本體檢",
+    "highlight": "全腹腔超聲波（7項腹腔及男士／女士專屬超聲波）、DR70全身癌指標及基本體檢",
     "examSections": [
       {
-        "title": "腹腔及男女相關超聲波",
+        "title": "全腹腔超聲波檢查",
         "items": [
-          "肝臟、膽囊、脾臟、胰臟",
-          "腎臟、膀胱",
-          "男士：前列腺",
-          "女士：子宮及卵巢"
+          "肝臟超聲波",
+          "膽囊超聲波",
+          "脾臟超聲波",
+          "胰臟超聲波",
+          "腎臟超聲波",
+          "膀胱超聲波",
+          "男士：前列腺超聲波",
+          "女士：子宮超聲波",
+          "女士：卵巢超聲波"
         ]
       },
       {
-        "title": "DR70",
+        "title": "DR70 癌症風險指標",
         "items": [
-          "DR70 癌症風險指標"
+          "皮膚癌",
+          "胃癌",
+          "胰臟癌",
+          "直腸癌",
+          "口腔癌",
+          "甲狀腺癌",
+          "肺癌",
+          "肝癌",
+          "大腸癌",
+          "乳癌",
+          "食道癌",
+          "前列腺癌（男性）",
+          "卵巢癌（女性）",
+          "子宮頸癌（女性）"
         ]
       },
       {
-        "title": "其他檢查類別",
+        "title": "基本體格資料",
         "items": [
-          "基本體格資料",
-          "血小板",
-          "糖尿病檢查",
-          "肝功能",
-          "類風濕",
-          "大便隱血",
-          "血紅素及紅血球指數",
-          "白血球及分類計數",
-          "尿液常規檢查",
-          "尿液顯微鏡分析",
-          "大便常規檢查",
-          "腎功能",
-          "血脂及心血管相關指標",
-          "痛風（尿酸）"
+          "身高 HT",
+          "體重 WT",
+          "血壓 BP",
+          "體質指數 BMI",
+          "詳細健康問卷 Thorough Medical Questionnaire",
+          "脈搏 Pulse"
+        ]
+      },
+      {
+        "title": "血小板",
+        "items": [
+          "血小板計數 Platelet Count"
+        ]
+      },
+      {
+        "title": "糖尿病",
+        "items": [
+          "空腹血糖 Glucose, Fasting"
+        ]
+      },
+      {
+        "title": "肝功能",
+        "items": [
+          "總蛋白 Total Protein",
+          "白蛋白 Albumin",
+          "球蛋白 Globulin",
+          "白蛋白及球蛋白比率 Albumin/Globulin Ratio",
+          "膽紅素（總）Bilirubin (Total)",
+          "膽紅素（直接）Bilirubin (Direct)",
+          "膽紅素（間接）Bilirubin (Indirect)",
+          "鹼性磷酸酶 Alkaline Phosphatase",
+          "丙種谷氨酰轉移酶 Gamma Glutamyl Transferase (GGT)",
+          "谷草轉氨酶 Aspartate Aminotransferase (SGOT/AST)",
+          "谷丙轉氨酶 Alanine Aminotransferase (SGPT/ALT)"
+        ]
+      },
+      {
+        "title": "類風濕",
+        "items": [
+          "類風濕因子 RA Factor"
+        ]
+      },
+      {
+        "title": "痛風",
+        "items": [
+          "尿酸 Uric Acid"
+        ]
+      },
+      {
+        "title": "腸癌評估",
+        "items": [
+          "大便隱血 Stool Occult Blood"
+        ]
+      },
+      {
+        "title": "血紅素及紅血球指數",
+        "items": [
+          "血色素 Haemoglobin",
+          "紅血球數目 RBC count",
+          "紅血球容積比 Hematocrit",
+          "紅血球平均容量 MCV",
+          "平均紅血球血色素 MCH",
+          "平均紅血球血色素濃度 MCHC",
+          "紅血球體積分佈寬度 RDW"
+        ]
+      },
+      {
+        "title": "白血球及分類計數",
+        "items": [
+          "白血球計數 WBC count",
+          "嗜中性白血球 Neutrophils",
+          "淋巴球 Lymphocytes",
+          "單核球 Monocytes",
+          "嗜酸性白血球 Eosinophils",
+          "嗜鹼性白血球 Basophils"
+        ]
+      },
+      {
+        "title": "尿液常規檢查",
+        "items": [
+          "尿液顏色 Urine Color",
+          "尿液外觀 Urine Appearance",
+          "尿液膽質原 Urine Urobilinogen",
+          "尿液紅血球 Urine Red Blood Cells (Haemoglobin)",
+          "尿液膽紅素 Urine Bilirubin",
+          "尿液酮 Urine Ketones",
+          "尿液葡萄糖 Urine Glucose",
+          "尿液蛋白 Urine Protein",
+          "尿液酸鹼度 Urine pH",
+          "尿液亞硝酸鹽 Urine Nitrite",
+          "尿液白血球 Urine Leucocyte (WBC)",
+          "尿液比重 Urine Specific Gravity (S.G.)"
+        ]
+      },
+      {
+        "title": "顯微鏡分析",
+        "items": [
+          "尿液紅血球計數 Urine Red Blood Cells Count",
+          "尿液白血球計數 Urine White Blood Cells Count",
+          "尿液表皮細胞 Urine Epithelial Cells",
+          "尿液結晶體 Urine Crystals",
+          "尿液管型 Urine Casts",
+          "尿液黏液 Urine Mucus"
+        ]
+      },
+      {
+        "title": "大便常規檢查",
+        "items": [
+          "大便顏色 Stool Color",
+          "大便硬度 Stool Consistency",
+          "大便紅血球 Stool Red Blood Cell",
+          "大便膿細胞（白血球）Stool Pus (WBC)",
+          "大便蟲卵 Stool Ova"
+        ]
+      },
+      {
+        "title": "腎功能",
+        "items": [
+          "尿素 Urea",
+          "肌酸酐 Creatinine",
+          "鈉 Sodium",
+          "鉀 Potassium",
+          "氯化物 Chloride",
+          "尿酸 Uric Acid",
+          "估計腎絲球過濾率 Estimated Glomerular Filtration Rate"
+        ]
+      },
+      {
+        "title": "血脂及心血管疾病",
+        "items": [
+          "總膽固醇 Cholesterol, Total",
+          "高密度膽固醇 Cholesterol, HDL",
+          "低密度膽固醇 Cholesterol, LDL",
+          "三酸甘油脂 Triglycerides"
         ]
       },
       {
@@ -63,7 +202,8 @@ window.FEATURED_DATA = [
     "bookingMode": "source-enquiry",
     "featured": true,
     "imageKind": "poster",
-    "image": "assets/images/mrlab-body-79.jpg"
+    "image": "assets/images/mrlab-body-79.jpg",
+    "whatsapp": "https://bit.ly/4zZfQz5"
   },
   {
     "id": "e02",
@@ -79,37 +219,157 @@ window.FEATURED_DATA = [
       "女士計劃",
       "柏氏抹片及各檢查的適用條件，請先向醫護查詢"
     ],
-    "highlight": "乳房、子宮、卵巢及膀胱超聲波；CA125、CA15.3及柏氏抹片",
+    "highlight": "乳房、子宮、卵巢及膀胱超聲波；CA125、CA15.3及柏氏抹片，優惠價 HK$1,980",
     "examSections": [
       {
-        "title": "七大核心項目",
+        "title": "重點女性檢查",
         "items": [
           "乳房超聲波",
           "子宮超聲波",
           "卵巢超聲波",
           "膀胱超聲波",
-          "CA125 卵巢腫瘤指標",
-          "CA15.3 乳房腫瘤指標",
+          "卵巢腫瘤指標 CA125",
+          "乳房腫瘤指標 CA15.3",
           "柏氏抹片檢查"
         ]
       },
       {
-        "title": "其他檢查類別",
+        "title": "基本體格資料",
         "items": [
-          "基本體格資料",
-          "血小板",
-          "糖尿病檢查",
-          "肝功能",
-          "類風濕",
-          "大便隱血",
-          "血紅素及紅血球指數",
-          "白血球及分類計數",
-          "尿液常規檢查",
-          "尿液顯微鏡分析",
-          "大便常規檢查",
-          "腎功能",
-          "血脂及心血管相關指標",
-          "痛風（尿酸）"
+          "身高 HT",
+          "體重 WT",
+          "血壓 BP",
+          "體質指數 BMI",
+          "詳細健康問卷 Thorough Medical Questionnaire",
+          "脈搏 Pulse"
+        ]
+      },
+      {
+        "title": "白血球及分類計數",
+        "items": [
+          "白血球計數 WBC count",
+          "嗜中性白血球 Neutrophils",
+          "淋巴球 Lymphocytes",
+          "單核球 Monocytes",
+          "嗜酸性白血球 Eosinophils",
+          "嗜鹼性白血球 Basophils"
+        ]
+      },
+      {
+        "title": "血脂及心血管疾病",
+        "items": [
+          "總膽固醇 Cholesterol, Total",
+          "高密度膽固醇 Cholesterol, HDL",
+          "低密度膽固醇 Cholesterol, LDL",
+          "三酸甘油脂 Triglycerides"
+        ]
+      },
+      {
+        "title": "痛風",
+        "items": [
+          "尿酸 Uric Acid"
+        ]
+      },
+      {
+        "title": "血紅素及紅血球指數",
+        "items": [
+          "血色素 Haemoglobin",
+          "紅血球數目 RBC count",
+          "紅血球容積比 Hematocrit",
+          "紅血球平均容量 MCV",
+          "平均紅血球血色素 MCH",
+          "平均紅血球血色素濃度 MCHC",
+          "紅血球體積分佈寬度 RDW"
+        ]
+      },
+      {
+        "title": "顯微鏡分析",
+        "items": [
+          "尿液紅血球計數 Urine Red Blood Cells Count",
+          "尿液白血球計數 Urine White Blood Cells Count",
+          "尿液表皮細胞 Urine Epithelial Cells",
+          "尿液結晶體 Urine Crystals",
+          "尿液管型 Urine Casts",
+          "尿液黏液 Urine Mucus"
+        ]
+      },
+      {
+        "title": "肝功能測試",
+        "items": [
+          "總蛋白 Total Protein",
+          "白蛋白 Albumin",
+          "球蛋白 Globulin",
+          "白蛋白及球蛋白比率 Albumin/Globulin Ratio",
+          "膽紅素（總）Bilirubin (Total)",
+          "膽紅素（直接）Bilirubin (Direct)",
+          "膽紅素（間接）Bilirubin (Indirect)",
+          "鹼性磷酸酶 Alkaline Phosphatase",
+          "丙種谷氨酰轉移酶 Gamma Glutamyl Transferase (GGT)",
+          "谷草轉氨酶 Aspartate Aminotransferase (SGOT/AST)",
+          "谷丙轉氨酶 Alanine Aminotransferase (SGPT/ALT)"
+        ]
+      },
+      {
+        "title": "腎功能測試",
+        "items": [
+          "尿素 Urea",
+          "肌酸酐 Creatinine",
+          "鈉 Sodium",
+          "鉀 Potassium",
+          "氯化物 Chloride",
+          "尿酸 Uric Acid",
+          "估計腎絲球過濾率 Estimated Glomerular Filtration Rate"
+        ]
+      },
+      {
+        "title": "糖尿病檢查",
+        "items": [
+          "空腹血糖 Glucose, Fasting"
+        ]
+      },
+      {
+        "title": "尿液常規檢查",
+        "items": [
+          "尿液顏色 Urine Color",
+          "尿液外觀 Urine Appearance",
+          "尿液膽質原 Urine Urobilinogen",
+          "尿液紅血球 Urine Red Blood Cells",
+          "尿液膽紅素 Urine Bilirubin",
+          "尿液酮 Urine Ketones",
+          "尿液葡萄糖 Urine Glucose",
+          "尿液蛋白 Urine Protein",
+          "尿液酸鹼度 Urine pH",
+          "尿液亞硝酸鹽 Urine Nitrite",
+          "尿液白血球 Urine Leucocyte (WBC)",
+          "尿液比重 Urine Specific Gravity (S.G.)"
+        ]
+      },
+      {
+        "title": "腸癌評估",
+        "items": [
+          "大便隱血 Stool Occult Blood"
+        ]
+      },
+      {
+        "title": "類風濕",
+        "items": [
+          "類風濕因子 RA Factor"
+        ]
+      },
+      {
+        "title": "大便常規檢查",
+        "items": [
+          "大便顏色 Stool Color",
+          "大便硬度 Stool Consistency",
+          "大便紅血球 Stool Red Blood Cell",
+          "大便膿細胞（白血球）Stool Pus (WBC)",
+          "大便蟲卵 Stool Ova"
+        ]
+      },
+      {
+        "title": "血小板",
+        "items": [
+          "血小板計數 Platelet Count"
         ]
       },
       {
@@ -126,7 +386,8 @@ window.FEATURED_DATA = [
     "bookingMode": "source-enquiry",
     "featured": true,
     "imageKind": "poster",
-    "image": "assets/images/mrlab-women-78.jpg"
+    "image": "assets/images/mrlab-women-78.jpg",
+    "whatsapp": "https://bit.ly/4tvOT45"
   },
   {
     "id": "e03",
@@ -145,7 +406,7 @@ window.FEATURED_DATA = [
     "highlight": "23種HPV（含14種高危型）、梅毒VDRL、HIV抗原／抗體組合測試及60多項體檢",
     "examSections": [
       {
-        "title": "三大核心性健康檢查",
+        "title": "重點性健康檢查",
         "items": [
           "HPV：23種，包括14種高危型",
           "梅毒血清測試（VDRL）",
@@ -153,39 +414,139 @@ window.FEATURED_DATA = [
         ]
       },
       {
-        "title": "其他檢查類別",
+        "title": "基本體格資料",
         "items": [
-          "基本體格資料",
-          "血小板",
-          "糖尿病檢查",
-          "肝功能",
-          "類風濕",
-          "大便隱血",
-          "血紅素及紅血球指數",
-          "白血球及分類計數",
-          "尿液常規檢查",
-          "尿液顯微鏡分析",
-          "大便常規檢查",
-          "腎功能",
-          "血脂及心血管相關指標",
-          "痛風（尿酸）"
+          "身高 HT",
+          "體重 WT",
+          "血壓 BP",
+          "體質指數 BMI",
+          "詳細健康問卷 Thorough Medical Questionnaire",
+          "脈搏 Pulse"
+        ]
+      },
+      {
+        "title": "血脂及心血管疾病",
+        "items": [
+          "總膽固醇 Cholesterol, Total",
+          "高密度膽固醇 Cholesterol, HDL",
+          "低密度膽固醇 Cholesterol, LDL",
+          "三酸甘油脂 Triglycerides"
+        ]
+      },
+      {
+        "title": "腎功能及類風濕",
+        "items": [
+          "肌酸酐 Creatinine",
+          "類風濕因子 RA Factor"
+        ]
+      },
+      {
+        "title": "糖尿病及痛風",
+        "items": [
+          "空腹血糖 Glucose, Fasting",
+          "尿酸 Uric Acid"
+        ]
+      },
+      {
+        "title": "血小板及腸癌評估",
+        "items": [
+          "血小板計數 Platelet Count",
+          "大便隱血 Stool Occult Blood"
+        ]
+      },
+      {
+        "title": "尿液常規檢查",
+        "items": [
+          "尿液顏色 Urine Color",
+          "尿液外觀 Urine Appearance",
+          "尿液膽質原 Urine Urobilinogen",
+          "尿液紅血球 Urine Red Blood Cells",
+          "尿液膽紅素 Urine Bilirubin",
+          "尿液酮 Urine Ketones",
+          "尿液葡萄糖 Urine Glucose",
+          "尿液蛋白 Urine Protein",
+          "尿液酸鹼度 Urine pH",
+          "尿液亞硝酸鹽 Urine Nitrite",
+          "尿液白血球 Urine Leucocyte",
+          "尿液比重 Urine Specific Gravity"
+        ]
+      },
+      {
+        "title": "肝功能",
+        "items": [
+          "谷丙轉氨酶 Alanine Aminotransferase",
+          "谷草轉氨酶 SGOT/AST",
+          "丙種谷氨酰轉移酶 GGT",
+          "白蛋白 ALB",
+          "總蛋白 TP",
+          "球蛋白 GLO",
+          "白蛋白及球蛋白比率 ALB/GLO Ratio",
+          "總膽紅素 T-BIL",
+          "直接膽紅素 D-BIL",
+          "間接膽紅素 I-BIL",
+          "鹼性磷酸酶 ALP"
+        ]
+      },
+      {
+        "title": "血紅素及紅血球指數",
+        "items": [
+          "血色素 Haemoglobin",
+          "紅血球數目 RBC count",
+          "紅血球容積比 Hematocrit",
+          "紅血球平均容量 MCV",
+          "平均紅血球血色素 MCH",
+          "平均紅血球血色素濃度 MCHC",
+          "紅血球體積分佈寬度 RDW"
+        ]
+      },
+      {
+        "title": "白血球及分類計數",
+        "items": [
+          "白血球計數 WBC count",
+          "嗜中性白血球 Neutrophils",
+          "淋巴球 Lymphocytes",
+          "單核球 Monocytes",
+          "嗜酸性白血球 Eosinophils",
+          "嗜鹼性白血球 Basophils"
+        ]
+      },
+      {
+        "title": "顯微鏡分析",
+        "items": [
+          "尿液紅血球計數 Urine Red Blood Cells Count",
+          "尿液白血球計數 Urine White Blood Cells Count",
+          "尿液表皮細胞 Urine Epithelial Cells",
+          "尿液結晶體 Urine Crystals",
+          "尿液管型 Urine Casts",
+          "尿液黏液 Urine Mucus"
+        ]
+      },
+      {
+        "title": "大便常規檢查",
+        "items": [
+          "大便顏色 Stool Color",
+          "大便硬度 Stool Consistency",
+          "大便紅血球 Stool Red Blood Cell",
+          "大便膿細胞（白血球）Stool Pus (WBC)",
+          "大便蟲卵 Stool Ova"
         ]
       },
       {
         "title": "報告",
         "items": [
           "中英文報告",
-          "專人講解報告"
+          "由專人講解報告"
         ]
       }
     ],
     "locations": [],
-    "medicalNote": "檢测結果受採樣及感染窗口期影響；有症狀或近期風險接觸時，請尋求醫護評估。",
+    "medicalNote": "檢測結果受採樣及感染窗口期影響；有症狀或近期風險接觸時，請尋求醫護評估。",
     "authorised": false,
     "bookingMode": "source-enquiry",
     "featured": true,
     "imageKind": "poster",
-    "image": "assets/images/mrlab-sexual-health.jpg"
+    "image": "assets/images/mrlab-sexual-health.jpg",
+    "whatsapp": "https://bit.ly/4jmMN3r"
   },
   {
     "id": "e04",
@@ -199,9 +560,10 @@ window.FEATURED_DATA = [
     "priceValue": 2380,
     "audience": [
       "希望了解上腹腔及基本身體指標人士",
-      "如有持續疲倦、胃脹或其他症狀，請先向醫護求診"
+      "如有持續疲倦、胃脹或其他症狀，請先向醫護求診",
+      "期間限定加送名額有限，須先經 WhatsApp 確認"
     ],
-    "highlight": "肝臟、膽囊、脾臟、腎臟及胰臟超聲波，配合血液、尿液及大便檢查",
+    "highlight": "肝臟、膽囊、脾臟、腎臟及胰臟超聲波，期間限定再送甲狀腺或頸動脈超聲波（二選一）",
     "examSections": [
       {
         "title": "五項上腹腔超聲波",
@@ -214,29 +576,140 @@ window.FEATURED_DATA = [
         ]
       },
       {
-        "title": "期間限定加送",
+        "title": "期間限定再送（二選一）",
         "items": [
-          "甲狀腺超聲波或頸動脈超聲波IMT（二選一）",
-          "加送是否仍適用及名額，須先經WhatsApp確認"
+          "甲狀腺超聲波",
+          "頸動脈超聲波 IMT",
+          "加送名額有限，是否仍適用須先經 WhatsApp 確認"
         ]
       },
       {
-        "title": "其他檢查類別",
+        "title": "基本體格資料",
         "items": [
-          "基本體格資料",
-          "血小板",
-          "糖尿病檢查",
-          "肝功能",
-          "類風濕",
-          "大便隱血",
-          "血紅素及紅血球指數",
-          "白血球及分類計數",
-          "尿液常規檢查",
-          "尿液顯微鏡分析",
-          "大便常規檢查",
-          "腎功能",
-          "血脂及心血管相關指標",
-          "痛風（尿酸）"
+          "身高 HT",
+          "體重 WT",
+          "血壓 BP",
+          "體質指數 BMI",
+          "詳細健康問卷 Thorough Medical Questionnaire",
+          "脈搏 Pulse"
+        ]
+      },
+      {
+        "title": "血脂及心血管疾病",
+        "items": [
+          "總膽固醇 Cholesterol, Total",
+          "高密度膽固醇 Cholesterol, HDL",
+          "低密度膽固醇 Cholesterol, LDL",
+          "三酸甘油脂 Triglycerides"
+        ]
+      },
+      {
+        "title": "腎功能",
+        "items": [
+          "尿素 Urea",
+          "肌酸酐 Creatinine",
+          "鈉 Sodium",
+          "鉀 Potassium",
+          "氯化物 Chloride",
+          "尿酸 Uric Acid",
+          "估計腎絲球過濾率 Estimated Glomerular Filtration Rate"
+        ]
+      },
+      {
+        "title": "糖尿病及痛風",
+        "items": [
+          "空腹血糖 Glucose, Fasting",
+          "尿酸 Uric Acid"
+        ]
+      },
+      {
+        "title": "大便常規檢查",
+        "items": [
+          "大便顏色 Stool Color",
+          "大便硬度 Stool Consistency",
+          "大便紅血球 Stool Red Blood Cell",
+          "大便膿細胞（白血球）Stool Pus (WBC)",
+          "大便蟲卵 Stool Ova"
+        ]
+      },
+      {
+        "title": "尿液常規檢查",
+        "items": [
+          "尿液顏色 Urine Color",
+          "尿液外觀 Urine Appearance",
+          "尿液膽質原 Urine Urobilinogen",
+          "尿液紅血球 Urine Red Blood Cells",
+          "尿液膽紅素 Urine Bilirubin",
+          "尿液酮 Urine Ketones",
+          "尿液葡萄糖 Urine Glucose",
+          "尿液蛋白 Urine Protein",
+          "尿液酸鹼度 Urine pH",
+          "尿液亞硝酸鹽 Urine Nitrite",
+          "尿液白血球 Urine Leucocyte",
+          "尿液比重 Urine Specific Gravity"
+        ]
+      },
+      {
+        "title": "肝功能",
+        "items": [
+          "總蛋白 Total Protein",
+          "白蛋白 Albumin",
+          "球蛋白 Globulin",
+          "白蛋白及球蛋白比率 Albumin/Globulin Ratio",
+          "膽紅素（總）Bilirubin (Total)",
+          "膽紅素（直接）Bilirubin (Direct)",
+          "膽紅素（間接）Bilirubin (Indirect)",
+          "鹼性磷酸酶 Alkaline Phosphatase",
+          "丙種谷氨酰轉移酶 Gamma Glutamyl Transferase (GGT)",
+          "谷草轉氨酶 Aspartate Aminotransferase (SGOT/AST)",
+          "谷丙轉氨酶 Alanine Aminotransferase (SGPT/ALT)"
+        ]
+      },
+      {
+        "title": "血紅素及紅血球指數",
+        "items": [
+          "血色素 Haemoglobin",
+          "紅血球數目 RBC count",
+          "紅血球容積比 Hematocrit",
+          "紅血球平均容量 MCV",
+          "平均紅血球血色素 MCH",
+          "平均紅血球血色素濃度 MCHC",
+          "紅血球體積分佈寬度 RDW"
+        ]
+      },
+      {
+        "title": "白血球及分類計數",
+        "items": [
+          "白血球計數 WBC count",
+          "嗜中性白血球 Neutrophils",
+          "淋巴球 Lymphocytes",
+          "單核球 Monocytes",
+          "嗜酸性白血球 Eosinophils",
+          "嗜鹼性白血球 Basophils"
+        ]
+      },
+      {
+        "title": "顯微鏡分析",
+        "items": [
+          "尿液紅血球計數 Urine Red Blood Cells Count",
+          "尿液白血球計數 Urine White Blood Cells Count",
+          "尿液表皮細胞 Urine Epithelial Cells",
+          "尿液結晶體 Urine Crystals",
+          "尿液管型 Urine Casts",
+          "尿液黏液 Urine Mucus"
+        ]
+      },
+      {
+        "title": "血小板及腸癌評估",
+        "items": [
+          "血小板計數 Platelet Count",
+          "大便隱血 Stool Occult Blood"
+        ]
+      },
+      {
+        "title": "類風濕",
+        "items": [
+          "類風濕因子 RA Factor"
         ]
       },
       {
@@ -248,12 +721,13 @@ window.FEATURED_DATA = [
       }
     ],
     "locations": [],
-    "medicalNote": "",
+    "medicalNote": "超聲波屬影像篩查，不能替代醫生診斷；期間限定加送名額有限，須先經 WhatsApp 確認。",
     "authorised": false,
     "bookingMode": "source-enquiry",
     "featured": true,
     "imageKind": "poster",
-    "image": "assets/images/mrlab-upper-74.jpg"
+    "image": "assets/images/mrlab-upper-74.jpg",
+    "whatsapp": "https://bit.ly/48M9UOJ"
   },
   {
     "id": "e05",
@@ -272,30 +746,140 @@ window.FEATURED_DATA = [
     "highlight": "頸動脈超聲波IMT、肌酸激酶CK、肺部X光及基本體檢",
     "examSections": [
       {
-        "title": "核心項目",
+        "title": "重點檢查項目",
         "items": [
-          "頸動脈超聲波檢查（IMT）",
-          "肌酸激酶（CK）",
-          "肺部X光"
+          "頸動脈超聲波檢查 IMT（評估動脈硬化風險）",
+          "肌酸激酶 CK（評估心肌及肌肉健康）",
+          "肺部 X-Ray（檢查肺部健康狀況）"
         ]
       },
       {
-        "title": "其他檢查類別",
+        "title": "基本體格資料",
         "items": [
-          "基本體格資料",
-          "血小板",
-          "糖尿病檢查",
-          "肝功能",
-          "類風濕",
-          "大便隱血",
-          "血紅素及紅血球指數",
-          "白血球及分類計數",
-          "尿液常規檢查",
-          "尿液顯微鏡分析",
-          "大便常規檢查",
-          "腎功能",
-          "血脂及心血管相關指標",
-          "痛風（尿酸）"
+          "身高 HT",
+          "體重 WT",
+          "血壓 BP",
+          "體質指數 BMI",
+          "詳細健康問卷 Thorough Medical Questionnaire",
+          "脈搏 Pulse"
+        ]
+      },
+      {
+        "title": "大便常規檢查",
+        "items": [
+          "大便顏色 Stool Color",
+          "大便硬度 Stool Consistency",
+          "大便紅血球 Stool Red Blood Cell",
+          "大便膿細胞（白血球）Stool Pus (WBC)",
+          "大便蟲卵 Stool Ova"
+        ]
+      },
+      {
+        "title": "痛風及血小板",
+        "items": [
+          "血小板計數 Platelet Count",
+          "尿酸 Uric Acid"
+        ]
+      },
+      {
+        "title": "糖尿病及類風濕",
+        "items": [
+          "空腹血糖 Glucose, Fasting",
+          "類風濕因子 RA Factor"
+        ]
+      },
+      {
+        "title": "白血球及分類計數",
+        "items": [
+          "白血球計數 WBC count",
+          "嗜中性白血球 Neutrophils",
+          "淋巴球 Lymphocytes",
+          "單核球 Monocytes",
+          "嗜酸性白血球 Eosinophils",
+          "嗜鹼性白血球 Basophils"
+        ]
+      },
+      {
+        "title": "顯微鏡分析",
+        "items": [
+          "尿液紅血球計數 Urine Red Blood Cells Count",
+          "尿液白血球計數 Urine White Blood Cells Count",
+          "尿液表皮細胞 Urine Epithelial Cells",
+          "尿液結晶體 Urine Crystals",
+          "尿液管型 Urine Casts",
+          "尿液黏液 Urine Mucus"
+        ]
+      },
+      {
+        "title": "肝功能",
+        "items": [
+          "總蛋白 Total Protein",
+          "白蛋白 Albumin",
+          "球蛋白 Globulin",
+          "白蛋白及球蛋白比率 Albumin/Globulin Ratio",
+          "膽紅素（總）Bilirubin (Total)",
+          "膽紅素（直接）Bilirubin (Direct)",
+          "膽紅素（間接）Bilirubin (Indirect)",
+          "鹼性磷酸酶 Alkaline Phosphatase",
+          "丙種谷氨酰轉移酶 Gamma Glutamyl Transferase (GGT)",
+          "谷草轉氨酶 Aspartate Aminotransferase (SGOT/AST)",
+          "谷丙轉氨酶 Alanine Aminotransferase (SGPT/ALT)"
+        ]
+      },
+      {
+        "title": "腸癌評估",
+        "items": [
+          "大便隱血 Stool Occult Blood"
+        ]
+      },
+      {
+        "title": "腎功能",
+        "items": [
+          "尿素 Urea",
+          "肌酸酐 Creatinine",
+          "鈉 Sodium",
+          "鉀 Potassium",
+          "氯化物 Chloride",
+          "尿酸 Uric Acid",
+          "估計腎絲球過濾率 Estimated Glomerular Filtration Rate"
+        ]
+      },
+      {
+        "title": "血紅素及紅血球指數",
+        "items": [
+          "血色素 Haemoglobin",
+          "紅血球數目 RBC count",
+          "紅血球容積比 Hematocrit",
+          "紅血球平均容量 MCV",
+          "平均紅血球血色素 MCH",
+          "平均紅血球血色素濃度 MCHC",
+          "紅血球體積分佈寬度 RDW"
+        ]
+      },
+      {
+        "title": "尿液常規檢查",
+        "items": [
+          "尿液顏色 Urine Color",
+          "尿液外觀 Urine Appearance",
+          "尿液膽質原 Urine Urobilinogen",
+          "尿液紅血球 Urine Red Blood Cells",
+          "尿液膽紅素 Urine Bilirubin",
+          "尿液酮 Urine Ketones",
+          "尿液葡萄糖 Urine Glucose",
+          "尿液蛋白 Urine Protein",
+          "尿液酸鹼度 Urine pH",
+          "尿液亞硝酸鹽 Urine Nitrite",
+          "尿液白血球 Urine Leucocyte (WBC)",
+          "尿液比重 Urine Specific Gravity (S.G.)"
+        ]
+      },
+      {
+        "title": "血脂及心血管疾病",
+        "items": [
+          "總膽固醇 Cholesterol, Total",
+          "高密度膽固醇 Cholesterol, HDL",
+          "低密度膽固醇 Cholesterol, LDL",
+          "三酸甘油脂 Triglycerides"
         ]
       },
       {
@@ -312,6 +896,7 @@ window.FEATURED_DATA = [
     "bookingMode": "source-enquiry",
     "featured": true,
     "imageKind": "poster",
-    "image": "assets/images/mrlab-senior-59.jpg"
+    "image": "assets/images/mrlab-senior-59.jpg",
+    "whatsapp": "https://bit.ly/4fI70yb"
   }
 ];

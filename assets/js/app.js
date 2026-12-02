@@ -7,6 +7,7 @@
   var ITEMS = window.ITEMS_DATA || [];
   var ALL = FEATURED.concat(PLANS);
   var WA_NUMBER = "85246151993";
+  var HEADER_WA = "https://bit.ly/4CwTmHZ";
 
   var CAT_LABEL = {
     featured: "精選",
@@ -53,7 +54,8 @@
   }
 
   function locationSummary(c) {
-    return (c.locations.length ? c.locations.length + " 個地點" : "服務地點待查詢") + " · " + c.plans.length + " 個計劃";
+    return (c.locations.length ? c.locations.length + " 個地點" : "服務地點待查詢") + " · " +
+      (c.plans.length ? c.plans.length + " 個計劃" : "暫未提供體檢計劃");
   }
 
   function priceLabel() {
@@ -61,7 +63,8 @@
   }
 
   function centreImage(name, index) {
-    var src = "assets/images/centre-" + String(index).padStart(2, "0") + ".png";
+    var byName = (window.CENTRE_IMAGE_NAMES || {})[name];
+    var src = byName || "assets/images/centre-" + String(index).padStart(2, "0") + ".png";
     return '<img class="centre-img" src="' + esc(src) + '" alt="' + esc(name) + ' 識別圖" loading="lazy">';
   }
 
@@ -84,6 +87,7 @@
   }
 
   function waLink(p) {
+    if (p.whatsapp) return p.whatsapp;
     return "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(waText(p));
   }
 
@@ -128,7 +132,7 @@
         "</a>" +
         '<button class="nav-toggle" id="navToggle" aria-label="開啟導覽">&#9776;</button>' +
         '<nav class="main-nav" id="mainNav">' + nav + "</nav>" +
-        '<a class="header-cta btn--whatsapp" aria-label="WhatsApp 查詢" href="https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent("大家好，我想查詢化驗所優惠站嘅體檢計劃。") + '" target="_blank" rel="noopener">' + icon("whatsapp") + '<span class="header-cta-label">WhatsApp 查詢</span></a>' +
+        '<a class="header-cta btn--whatsapp" aria-label="WhatsApp 查詢" href="' + HEADER_WA + '" target="_blank" rel="noopener">' + icon("whatsapp") + '<span class="header-cta-label">WhatsApp 查詢</span></a>' +
       "</div>";
     var btn = document.getElementById("navToggle");
     if (btn) btn.addEventListener("click", function () {
@@ -144,7 +148,7 @@
             '<p class="disclaimer">本站只提供優惠資料，不提供診斷、治療或醫療建議。</p></div>' +
           '<div><h4>網站導覽</h4><ul><li><a href="index.html">首頁</a></li><li><a href="plans.html">全部體檢計劃</a></li><li><a href="centres.html">體檢中心列表</a></li><li><a href="items.html">體檢項目解說</a></li><li><a href="about.html">關於我們</a></li><li><a href="partner.html">加入我們</a></li></ul></div>' +
           '<div><h4>分類</h4><ul><li><a href="plans.html?cat=general">一般／全身</a></li><li><a href="plans.html?cat=abdominal">腹腔相關</a></li><li><a href="plans.html?cat=women">女性</a></li><li><a href="plans.html?cat=cancer">癌症相關</a></li></ul></div>' +
-          '<div><h4>聯絡</h4><ul><li>WhatsApp / 電話：4639 4019</li><li>電郵：info@welldonemarketinghk.com</li></ul>' +
+          '<div><h4>聯絡</h4><ul><li>WhatsApp / 電話：4639 4019</li><li>電郵：labtesthk88@gmail.com</li></ul>' +
             '<a class="btn btn--whatsapp btn--small" style="margin-top:10px" href="https://wa.me/' + WA_NUMBER + '" target="_blank" rel="noopener">WhatsApp 查詢</a></div>' +
         "</div>" +
         '<div class="footer-bottom"><span>© ' + new Date().getFullYear() + ' MR Lab 化驗所優惠站. All rights reserved.</span>' +
@@ -171,9 +175,60 @@
       "</div></article>";
   }
 
+  function initLightbox() {
+    var links = document.querySelectorAll("#featured-grid .poster-link");
+    if (!links.length) return;
+
+    var box = document.getElementById("lightbox");
+    if (!box) {
+      box = document.createElement("div");
+      box.id = "lightbox";
+      box.className = "lightbox";
+      box.setAttribute("hidden", "");
+      box.setAttribute("role", "dialog");
+      box.setAttribute("aria-modal", "true");
+      box.setAttribute("aria-label", "放大預覽體檢計劃圖片");
+      box.innerHTML = '<button class="lightbox-close" type="button" aria-label="關閉放大圖片">×</button><img alt="">';
+      document.body.appendChild(box);
+    }
+
+    var image = box.querySelector("img");
+    var closeBtn = box.querySelector(".lightbox-close");
+
+    function openLightbox(src, alt) {
+      image.src = src;
+      image.alt = alt || "";
+      box.removeAttribute("hidden");
+      document.body.classList.add("lightbox-open");
+    }
+
+    function closeLightbox() {
+      box.setAttribute("hidden", "");
+      image.removeAttribute("src");
+      document.body.classList.remove("lightbox-open");
+    }
+
+    links.forEach(function (link) {
+      link.addEventListener("click", function (e) {
+        e.preventDefault();
+        var thumb = link.querySelector("img");
+        openLightbox(link.getAttribute("href"), thumb ? thumb.alt : "");
+      });
+    });
+
+    box.addEventListener("click", function (e) {
+      if (e.target === box || e.target === closeBtn) closeLightbox();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && !box.hasAttribute("hidden")) closeLightbox();
+    });
+  }
+
   function initHome() {
     var featured = FEATURED;
     document.getElementById("featured-grid").innerHTML = featured.map(planCard).join("");
+    initLightbox();
 
     var cats = [
       ["general", "一般／全身檢查", "基本指標、三高、肝腎功能、超聲波及心電圖", "lab"],
@@ -201,20 +256,39 @@
     }).join("");
   }
 
-  function uniqueCentres() {
+  function uniqueCentres(includeExtras) {
     var map = {};
-    ALL.forEach(function (p) {
-      if (!map[p.centre]) map[p.centre] = { name: p.centre, plans: [], locations: [], index: Object.keys(map).length };
-      map[p.centre].plans.push(p);
-      (p.locations || []).forEach(function (l) {
+
+    function ensure(name) {
+      if (!map[name]) {
+        map[name] = { name: name, plans: [], locations: [], index: Object.keys(map).length, _seen: {} };
+      }
+      return map[name];
+    }
+
+    function addLocations(centre, locations) {
+      (locations || []).forEach(function (l) {
         var key = (l.name || "") + "|" + (l.address || "");
-        if (!map[p.centre]._seen) map[p.centre]._seen = {};
-        if (!map[p.centre]._seen[key]) {
-          map[p.centre]._seen[key] = true;
-          map[p.centre].locations.push(l);
+        if (!centre._seen[key]) {
+          centre._seen[key] = true;
+          centre.locations.push(l);
         }
       });
+    }
+
+    ALL.forEach(function (p) {
+      var centre = ensure(p.centre);
+      centre.plans.push(p);
+      addLocations(centre, p.locations);
     });
+
+    if (includeExtras) {
+      (window.EXTRA_CENTRES || []).forEach(function (c) {
+        var centre = ensure(c.name);
+        addLocations(centre, c.locations);
+      });
+    }
+
     var list = Object.keys(map).map(function (k) { return map[k]; });
     function rank(name) {
       if (name.indexOf("香港生物醫學核心化驗所") === 0) return 0;
@@ -322,7 +396,7 @@
   }
 
   function initCentres() {
-    var list = uniqueCentres();
+    var list = uniqueCentres(true);
     document.getElementById("centre-count").textContent = list.length + " 間體檢中心";
     document.getElementById("centres-grid").innerHTML = list.map(function (c, i) {
       var links = c.plans.map(function (p) {
@@ -339,7 +413,8 @@
             (l.hours && l.hours.length ? " · " + esc(l.hours.join("；")) : "") +
             (l.phone ? " · " + esc(l.phone) : "") + "</div></li>";
         }).join("") + "</ul>" : '<p class="meta">服務地點及時間請向體檢中心查詢</p>') +
-        '<div class="plan-links">' + links + "</div></article>";
+        (links ? '<div class="plan-links">' + links + "</div>" : '<p class="meta">暫未提供體檢計劃，服務詳情可向體檢中心查詢。</p>') +
+        "</article>";
     }).join("");
   }
 

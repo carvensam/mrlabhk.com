@@ -24,10 +24,11 @@ BANNED = [
 
 def load_js(path, var):
     text = path.read_text(encoding="utf-8")
-    match = re.search(r"window\." + var + r"\s*=\s*(\{.*\}|\[.*\])\s*;?\s*$", text, re.S)
+    match = re.search(r"window\." + var + r"\s*=\s*", text)
     if not match:
         raise SystemExit("cannot parse " + str(path))
-    return json.loads(match.group(1))
+    value, _ = json.JSONDecoder().raw_decode(text[match.end():])
+    return value
 
 
 for page in PAGES:
