@@ -386,6 +386,29 @@ body.lightbox-open { overflow: hidden; }
 .item-row[open] .item-plus { transform: rotate(45deg); }
 .item-desc { padding: 12px 15px 15px; font-size: 13px; color: var(--ink-700); line-height: 1.7; border-top: 1px dashed var(--line); }
 
+/* ---------- booking form ---------- */
+.booking-box { border: 1px solid var(--line); border-radius: var(--radius-m); background: linear-gradient(180deg, #f4fafc, #ffffff); padding: 22px; }
+.detail-content .booking-lead { margin: 0 0 18px; font-size: 14px; color: var(--ink-700); }
+.booking-lead strong { color: var(--navy-800); }
+.booking-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 18px; align-items: end; }
+.booking-field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.booking-field label { font-size: 13px; font-weight: 700; color: var(--navy-800); }
+.booking-field input, .booking-field select {
+  width: 100%; min-height: 46px; padding: 10px 12px; border: 1px solid var(--line);
+  border-radius: 10px; background: var(--ice-100); color: var(--ink-900); outline: none;
+}
+.booking-field input:focus, .booking-field select:focus { border-color: var(--blue-500); box-shadow: 0 0 0 3px rgba(29,159,216,.12); }
+.booking-field input:disabled, .booking-field select:disabled { opacity: .65; }
+.booking-field--submit .btn:disabled { opacity: .7; cursor: wait; transform: none; }
+.hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.booking-privacy { margin: 12px 0 0; font-size: 12px; color: var(--ink-500); }
+.booking-status { margin-top: 12px; font-size: 14px; }
+.booking-status:empty { display: none; }
+.booking-error { color: var(--red); }
+.booking-success { background: #eefaf4; border: 1px solid #bfe6d3; border-radius: var(--radius-s); padding: 16px 18px; color: var(--ink-700); }
+.booking-success strong { display: block; margin-bottom: 4px; font-size: 16px; color: var(--green); }
+.booking-success p { margin: 0 0 12px; }
+
 /* ---------- responsive ---------- */
 @media (max-width: 980px) {
   .hero-inner { grid-template-columns: 1fr; gap: 36px; padding: 68px 0; }
@@ -412,6 +435,8 @@ body.lightbox-open { overflow: hidden; }
   .kv { grid-template-columns: 1fr; gap: 3px; }
   .kv dd { margin-bottom: 9px; }
   .detail-content { padding: 22px; }
+  .booking-box { padding: 18px; }
+  .booking-form { grid-template-columns: 1fr; }
   .footer-grid { grid-template-columns: 1fr; }
   .hero-slogan { letter-spacing: .05em; }
   .hero-badge { display: none; }

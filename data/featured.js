@@ -5,7 +5,7 @@ window.FEATURED_DATA = [
     "code": "E01",
     "category": "featured",
     "categoryLabel": "精選",
-    "name": "MrLab 79項身體檢查（腹腔超聲波＋DR70）",
+    "name": "MrLab 79項身體檢查（全腹腔超聲波＋DR-70 癌症風險血液檢測）",
     "centre": "香港生物醫學核心化驗所",
     "itemCount": "79項",
     "price": "HK$1,980",
@@ -15,7 +15,7 @@ window.FEATURED_DATA = [
       "經常熬夜、食外賣、飲酒人士尤其需要定期檢查",
       "可用醫療券"
     ],
-    "highlight": "全腹腔超聲波（7項腹腔及男士／女士專屬超聲波）、DR70全身癌指標及基本體檢",
+    "highlight": "全腹腔超聲波（7項腹腔及男士／女士專屬超聲波）、DR-70 癌症風險血液檢測及基本體檢",
     "examSections": [
       {
         "title": "全腹腔超聲波檢查",
@@ -32,7 +32,7 @@ window.FEATURED_DATA = [
         ]
       },
       {
-        "title": "DR70 癌症風險指標",
+        "title": "DR-70 癌症風險血液檢測",
         "items": [
           "皮膚癌",
           "胃癌",
@@ -197,7 +197,7 @@ window.FEATURED_DATA = [
       }
     ],
     "locations": [],
-    "medicalNote": "DR70及其他腫瘤指標不能單獨確診或排除癌症，也不能替代按個人風險安排的醫療評估。",
+    "medicalNote": "DR-70 癌症風險血液檢測及其他腫瘤指標不能單獨確診或排除癌症，也不能替代按個人風險安排的醫療評估。",
     "authorised": false,
     "bookingMode": "source-enquiry",
     "featured": true,

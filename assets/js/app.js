@@ -40,6 +40,120 @@
     return p.category === "featured";
   }
 
+  var BOOKING_EMAIL = "labtesthk88@gmail.com";
+
+  function isBookable(p) {
+    return p && p.category === "featured" && /^E0[1-5]$/.test(String(p.code || ""));
+  }
+
+  function bookingTimeOptions() {
+    var out = [];
+    for (var m = 9 * 60; m <= 18 * 60; m += 30) {
+      out.push(String(Math.floor(m / 60)).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0"));
+    }
+    return out;
+  }
+
+  function todayValue() {
+    var d = new Date();
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  }
+
+  function bookingSection(p) {
+    if (!isBookable(p)) return "";
+    var times = bookingTimeOptions().map(function (t) {
+      return '<option value="' + t + '">' + t + "</option>";
+    }).join("");
+    return '<h2 id="booking-title">即時預約</h2>' +
+      '<div class="booking-box">' +
+        '<p class="booking-lead">填寫以下資料提交預約。提交後 <strong>48 小時內</strong>會有專人由「化驗所優惠站」官方 WhatsApp 號碼 <strong>4615 1993</strong> 聯絡你，以 WhatsApp 確認預約，請留意 WhatsApp 跟進訊息。</p>' +
+        '<form class="booking-form" id="bookingForm">' +
+          '<div class="booking-field"><label for="bkName">姓名 *</label><input id="bkName" name="name" type="text" autocomplete="name" required maxlength="60" placeholder="請輸入姓名"></div>' +
+          '<div class="booking-field"><label for="bkPhone">聯絡電話 *</label><input id="bkPhone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required maxlength="20" pattern="[0-9+\\-\\s]{8,20}" title="請輸入有效的聯絡電話" placeholder="例如 9123 4567"></div>' +
+          '<div class="booking-field"><label for="bkPeople">檢查人數 *</label><input id="bkPeople" name="people" type="number" min="1" max="20" step="1" value="1" required inputmode="numeric"></div>' +
+          '<div class="booking-field"><label for="bkDate">預約日期 *</label><input id="bkDate" name="date" type="date" required min="' + todayValue() + '"></div>' +
+          '<div class="booking-field"><label for="bkTime">預約時間 *</label><select id="bkTime" name="time" required><option value="">請選擇時段</option>' + times + "</select></div>" +
+          '<div class="booking-field booking-field--submit"><button class="btn btn--primary btn--block" type="submit" id="bkSubmit">提交預約</button></div>' +
+          '<div class="hp-field" aria-hidden="true"><label for="bkHoney">請勿填寫</label><input id="bkHoney" name="_honey" type="text" tabindex="-1" autocomplete="off"></div>' +
+        "</form>" +
+        '<p class="booking-privacy">資料只用作確認預約及聯絡用途。提交即表示同意我們以 WhatsApp 或電話與你聯絡。</p>' +
+        '<div class="booking-status" id="bookingStatus" role="status" aria-live="polite"></div>' +
+      "</div>";
+  }
+
+  function showBookingSuccess(p, d) {
+    var status = document.getElementById("bookingStatus");
+    var form = document.getElementById("bookingForm");
+    if (form) form.style.display = "none";
+    var msg = "大家好，我已提交【" + p.name + "】（" + p.code + "）預約表格：姓名 " + d.name +
+      "，聯絡電話 " + d.phone + "，檢查人數 " + d.people + " 人，預約日期 " + d.date +
+      "，預約時間 " + d.time + "。請跟進。";
+    var wa = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(msg);
+    status.className = "booking-status booking-success";
+    status.innerHTML = "<strong>預約資料已提交。</strong>" +
+      "<p>我們會在 48 小時內，由「化驗所優惠站」官方 WhatsApp 號碼 4615 1993 聯絡你（WhatsApp）確認預約，請留意 WhatsApp 跟進訊息。</p>" +
+      '<a class="btn btn--whatsapp btn--small" href="' + wa + '" target="_blank" rel="noopener">' + icon("whatsapp") + " WhatsApp 跟進（4615 1993）</a>";
+  }
+
+  function initBookingForm(p) {
+    var form = document.getElementById("bookingForm");
+    if (!form) return;
+    var status = document.getElementById("bookingStatus");
+    var btn = document.getElementById("bkSubmit");
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (document.getElementById("bkHoney").value) return;
+      var name = document.getElementById("bkName").value.trim();
+      var phone = document.getElementById("bkPhone").value.trim();
+      var people = document.getElementById("bkPeople").value.trim();
+      var date = document.getElementById("bkDate").value;
+      var time = document.getElementById("bkTime").value;
+      if (!name || !phone || !people || !date || !time) {
+        status.className = "booking-status booking-error";
+        status.textContent = "請填寫所有必填欄位。";
+        return;
+      }
+      var payload = {
+        _subject: "即時預約｜" + p.code + " " + p.name,
+        _template: "table",
+        _captcha: "false",
+        "項目全名": p.name,
+        "計劃編號": p.code,
+        "體檢中心": p.centre,
+        "姓名": name,
+        "聯絡電話": phone,
+        "檢查人數": people,
+        "預約日期": date,
+        "預約時間": time,
+        "提交時間": new Date().toLocaleString("zh-HK", { timeZone: "Asia/Hong_Kong" })
+      };
+      btn.disabled = true;
+      btn.textContent = "提交中…";
+      status.className = "booking-status";
+      status.textContent = "正在提交預約資料…";
+      fetch("https://formsubmit.co/ajax/" + BOOKING_EMAIL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify(payload)
+      }).then(function (r) {
+        return r.json().catch(function () { return {}; }).then(function (d) { return { ok: r.ok, data: d || {} }; });
+      }).then(function (res) {
+        var ok = res.ok && String(res.data.success).toLowerCase() !== "false";
+        if (!ok) throw new Error(res.data.message || "submit failed");
+        showBookingSuccess(p, { name: name, phone: phone, people: people, date: date, time: time });
+      }).catch(function () {
+        btn.disabled = false;
+        btn.textContent = "提交預約";
+        var wa = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent("大家好，我想預約【" + p.name + "】（" + p.code + "）。");
+        status.className = "booking-status booking-error";
+        status.innerHTML = "提交時發生問題，請稍後再試，或直接 " +
+          '<a class="text-link" href="' + wa + '" target="_blank" rel="noopener">WhatsApp 4615 1993</a> ／電郵 ' +
+          '<a class="text-link" href="mailto:' + BOOKING_EMAIL + '">' + BOOKING_EMAIL + "</a>。";
+      });
+    });
+  }
+
   function bookingBadge(p) {
     if (isSourceEnquiry(p)) return '<span class="badge badge--enquiry">優惠查詢</span>';
     if (p.authorised === true) return '<span class="badge badge--auth">可經本平台查詢預約</span>';
@@ -381,6 +495,7 @@
           "<h2>適用對象及重點</h2><ul>" + audience + "</ul>" +
           "<h2>檢查內容</h2>" + (exams || "<p>n.a.</p>") +
           (p.medicalNote ? "<h2>醫療提醒</h2><p>" + esc(p.medicalNote) + "</p>" : "") +
+          bookingSection(p) +
           "<h2>服務地點及時間</h2>" + (locs || (showWhatsApp(p) ? "<p>請經 WhatsApp 查詢服務地點及時間</p>" : "<p>服務地點及時間請向體檢中心查詢</p>")) +
           "<h2>查詢說明</h2><p>收費、檢查項目及服務時間可向體檢中心查詢。</p>" +
           "<p><strong>" + esc(authNote) + "</strong></p>" +
@@ -393,6 +508,7 @@
           '<div class="side-card notice-card"><h4>查詢提示</h4><p>' + (showWhatsApp(p) ? "可按 WhatsApp 查詢收費、服務地點及預約安排。" : "收費、服務地點及預約安排可向體檢中心查詢。") + "</p></div>" +
           '<div class="side-card"><h4>快速導覽</h4><p><a class="text-link" href="plans.html">返回全部計劃</a><br><a class="text-link" href="centres.html">體檢中心列表</a><br><a class="text-link" href="about.html">關於我們</a></p></div>' +
         "</aside></div></div>";
+    initBookingForm(p);
   }
 
   function initCentres() {
