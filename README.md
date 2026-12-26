@@ -74,6 +74,12 @@ python3 -m http.server 8123
 - 首次使用前需在 labtesthk88@gmail.com 收件箱點擊 FormSubmit 啟用連結一次。
 - 成功後顯示 48 小時內由「化驗所優惠站」官方 WhatsApp 4615 1993 聯絡的提示及一鍵跟進連結。
 
+## 追蹤設定（GA4／Meta Pixel）
+
+- 追蹤設定集中於 `assets/js/tracking.js` 的 `window.MRLAB_TRACKING`：填入 `ga4Id`（`G-XXXXXXXXXX`）及 `metaPixelId`（15–16 位數字）後，全站 7 個網頁會自動載入 Google Analytics 4 及 Meta Pixel；留空時不會發出任何追蹤請求。
+- 事件：`PageView`（基本）、`whatsapp_click`（GA4）／`Contact`（Meta，所有 WhatsApp 按鈕點擊）、`booking_submit`（GA4）／`Lead`（Meta，E01–E05 預約表單成功提交，附計劃價值 HK$ 及貨幣 HKD；不傳送姓名或電話）。
+- 各 WhatsApp 按鈕帶有 `data-track-source`（header／footer／floating／card／popular／detail）及計劃代號，方便區分點擊位置。
+
 ## 部署
 
 GoDaddy 根網域已改用 GitHub Pages 四個 A 記錄，`www` CNAME 為 `carvensam.github.io`。GitHub Pages DNS 檢查成功，Enforce HTTPS 已開啟，並已驗證 TLS 及 HTTP／根網域重定向至 <https://www.mrlabhk.com/>。

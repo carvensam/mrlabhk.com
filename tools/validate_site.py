@@ -124,8 +124,21 @@ for needle in ['WA_NUMBER = "85246151993"', "encodeURIComponent",
 if "無授權本平台代訂" in app:
     errors.append("app.js still displays the 無授權本平台代訂 badge")
 
+tracking = (ROOT / "assets" / "js" / "tracking.js").read_text(encoding="utf-8")
+for needle in ["window.MRLAB_TRACKING", "ga4Id", "metaPixelId", "whatsapp_click", "booking_submit",
+               "googletagmanager.com/gtag/js", "connect.facebook.net"]:
+    if needle not in tracking:
+        errors.append(f"tracking.js missing expected string: {needle}")
+for page in PAGES:
+    html = (ROOT / page).read_text(encoding="utf-8")
+    if "assets/js/tracking.js" not in html:
+        errors.append(f"{page}: missing tracking.js include")
+for needle in ["booking_submit", "data-track-source", "data-plan-code"]:
+    if needle not in app:
+        errors.append(f"app.js missing expected tracking hook: {needle}")
+
 public_files = PAGES + [
-    "assets/js/app.js", "data/plans.js", "data/plans.json", "data/featured.js", "data/items.js",
+    "assets/js/app.js", "assets/js/tracking.js", "data/plans.js", "data/plans.json", "data/featured.js", "data/items.js",
     "README.md", "GODADDY_DNS_SETUP.md",
 ]
 for rel in public_files:

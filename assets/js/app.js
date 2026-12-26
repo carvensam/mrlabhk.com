@@ -97,6 +97,7 @@
   }
 
   function showBookingSuccess(p, d) {
+    if (window.mrlabTrack) window.mrlabTrack("booking_submit", { plan_code: p.code, plan_name: p.name, value: p.priceValue || 0, currency: "HKD" });
     var status = document.getElementById("bookingStatus");
     var form = document.getElementById("bookingForm");
     if (form) form.style.display = "none";
@@ -268,7 +269,7 @@
         "</a>" +
         '<button class="nav-toggle" id="navToggle" aria-label="開啟導覽">&#9776;</button>' +
         '<nav class="main-nav" id="mainNav">' + nav + "</nav>" +
-        '<a class="header-cta btn--whatsapp" aria-label="WhatsApp 查詢" href="' + HEADER_WA + '" target="_blank" rel="noopener">' + icon("whatsapp") + '<span class="header-cta-label">WhatsApp 查詢</span></a>' +
+        '<a class="header-cta btn--whatsapp" aria-label="WhatsApp 查詢" href="' + HEADER_WA + '" target="_blank" rel="noopener" data-track="whatsapp" data-track-source="header">' + icon("whatsapp") + '<span class="header-cta-label">WhatsApp 查詢</span></a>' +
       "</div>";
     var btn = document.getElementById("navToggle");
     if (btn) btn.addEventListener("click", function () {
@@ -285,6 +286,8 @@
     link.target = "_blank";
     link.rel = "noopener";
     link.setAttribute("aria-label", "WhatsApp 查詢及預約");
+    link.setAttribute("data-track", "whatsapp");
+    link.setAttribute("data-track-source", "floating");
     link.innerHTML = icon("whatsapp") + '<span class="wa-float-label">WhatsApp 預約</span>';
     document.body.appendChild(link);
   }
@@ -298,7 +301,7 @@
           '<div><h4>網站導覽</h4><ul><li><a href="index.html">首頁</a></li><li><a href="plans.html">全部體檢計劃</a></li><li><a href="centres.html">體檢中心列表</a></li><li><a href="items.html">體檢項目解說</a></li><li><a href="about.html">關於我們</a></li><li><a href="partner.html">加入我們</a></li></ul></div>' +
           '<div><h4>分類</h4><ul><li><a href="plans.html?cat=general">一般／全身</a></li><li><a href="plans.html?cat=abdominal">腹腔相關</a></li><li><a href="plans.html?cat=women">女性</a></li><li><a href="plans.html?cat=cancer">癌症相關</a></li></ul></div>' +
           '<div><h4>聯絡</h4><ul><li>WhatsApp / 電話：4639 4019</li><li>電郵：labtesthk88@gmail.com</li></ul>' +
-            '<a class="btn btn--whatsapp btn--small" style="margin-top:10px" href="https://wa.me/' + WA_NUMBER + '" target="_blank" rel="noopener">WhatsApp 查詢</a></div>' +
+            '<a class="btn btn--whatsapp btn--small" style="margin-top:10px" href="https://wa.me/' + WA_NUMBER + '" target="_blank" rel="noopener" data-track="whatsapp" data-track-source="footer">WhatsApp 查詢</a></div>' +
         "</div>" +
         '<div class="footer-bottom"><span>© ' + new Date().getFullYear() + ' MR Lab 化驗所優惠站. All rights reserved.</span>' +
           '<span>本站只提供優惠資訊，不提供診斷、治療或醫療建議。</span></div>' +
@@ -319,7 +322,7 @@
         '<p class="summary">' + esc(p.highlight || "請查看完整檢查內容") + "</p>" +
         '<div class="price-row"><span class="price-label">' + priceLabel(p) + '</span><span class="price-value">' + esc(money(p)) + "</span></div>" +
         (showWhatsApp(p) ? '<div class="card-actions">' +
-          '<a class="btn btn--whatsapp btn--small" href="' + waLink(p) + '" target="_blank" rel="noopener">' + icon("whatsapp") + " WhatsApp 查詢及預約</a>" +
+          '<a class="btn btn--whatsapp btn--small" href="' + waLink(p) + '" target="_blank" rel="noopener" data-track="whatsapp" data-track-source="card" data-plan-code="' + esc(p.code) + '" data-plan-name="' + esc(p.name) + '">' + icon("whatsapp") + " WhatsApp 查詢及預約</a>" +
         "</div>" : "") + note +
       "</div></article>";
   }
@@ -357,7 +360,7 @@
         '<h4 class="popular-subhead">重點檢查內容</h4>' +
         '<div class="popular-groups">' + groups + "</div>" +
         '<div class="popular-actions">' +
-          '<a class="btn btn--whatsapp" href="' + waLink(p) + '" target="_blank" rel="noopener">' + icon("whatsapp") + " WhatsApp 查詢及預約</a>" +
+          '<a class="btn btn--whatsapp" href="' + waLink(p) + '" target="_blank" rel="noopener" data-track="whatsapp" data-track-source="popular" data-plan-code="' + esc(p.code) + '" data-plan-name="' + esc(p.name) + '">' + icon("whatsapp") + " WhatsApp 查詢及預約</a>" +
           '<a class="text-link popular-more" href="' + detailUrl + '">查看全部檢查內容 ' + icon("arrow") + "</a>" +
         "</div>" +
         '<p class="note note--enquiry popular-note">' + esc(bookingNote(p)) + "</p>" +
@@ -561,7 +564,7 @@
         '<aside class="detail-side">' +
           '<div class="side-card"><span class="price-label">' + priceLabel(p) + '</span><span class="price-value">' + esc(money(p)) + "</span>" +
             (showWhatsApp(p) ? '<label>WhatsApp 查詢及預約</label>' +
-              '<a class="btn btn--whatsapp btn--block" href="' + waLink(p) + '" target="_blank" rel="noopener">' + icon("whatsapp") + " WhatsApp 查詢及預約</a>" : "") +
+              '<a class="btn btn--whatsapp btn--block" href="' + waLink(p) + '" target="_blank" rel="noopener" data-track="whatsapp" data-track-source="detail" data-plan-code="' + esc(p.code) + '" data-plan-name="' + esc(p.name) + '">' + icon("whatsapp") + " WhatsApp 查詢及預約</a>" : "") +
             '<p style="margin-top:12px">' + esc(authNote) + "</p></div>" +
           '<div class="side-card notice-card"><h4>查詢提示</h4><p>' + (showWhatsApp(p) ? "可按 WhatsApp 查詢收費、服務地點及預約安排。" : "收費、服務地點及預約安排可向體檢中心查詢。") + "</p></div>" +
           '<div class="side-card"><h4>快速導覽</h4><p><a class="text-link" href="plans.html">返回全部計劃</a><br><a class="text-link" href="centres.html">體檢中心列表</a><br><a class="text-link" href="about.html">關於我們</a></p></div>' +
