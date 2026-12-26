@@ -906,9 +906,9 @@ window.POPULAR_DATA = {
   "code": "P01",
   "category": "featured",
   "categoryLabel": "最受歡迎",
-  "name": "MrLab 超過88項身體檢查（全腹腔超聲波＋全身癌指標DR70）",
+  "name": "MrLab 超過79項身體檢查（全腹腔超聲波＋全身癌指標DR70）",
   "centre": "香港生物醫學核心化驗所",
-  "itemCount": "超過88項",
+  "itemCount": "超過79項",
   "price": "HK$1,980",
   "priceValue": 1980,
   "audience": [
@@ -916,7 +916,7 @@ window.POPULAR_DATA = {
     "經常熬夜、食外賣、飲酒人士尤其需要定期檢查",
     "可用醫療券"
   ],
-  "highlight": "全腹腔超聲波檢查＋DR70 癌症風險指標，超過88項全身檢查，可用醫療券",
+  "highlight": "全腹腔超聲波檢查＋DR70 癌症風險指標，超過79項全身檢查，可用醫療券",
   "examSections": [
     {
       "title": "全腹腔超聲波檢查",
@@ -1104,6 +1104,6 @@ window.POPULAR_DATA = {
   "featured": true,
   "popular": true,
   "imageKind": "poster",
-  "image": "assets/images/mrlab-popular-88.jpg",
-  "whatsappText": "我看過網頁，我想預約【超過88項身體檢查（全腹腔超聲波＋全身癌指標DR70）】，最快幾時有位？"
+  "image": "assets/images/mrlab-popular-79.jpg",
+  "whatsappText": "我看過網頁，我想預約【超過79項身體檢查（全腹腔超聲波＋全身癌指標DR70）】，最快幾時有位？"
 };

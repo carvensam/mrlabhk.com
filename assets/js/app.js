@@ -329,7 +329,7 @@
     var groups = [
       ["scan", "全腹腔超聲波檢查", "9 項超聲波檢查"],
       ["shield", "DR70 癌症風險指標", "14 項癌症風險指標"],
-      ["lab", "全身超過68項檢查內容", "血液、肝腎、尿液、大便等"]
+      ["lab", "全身超過58項檢查內容", "血液、肝腎、尿液、大便等"]
     ].map(function (g) {
       return '<div class="popular-group"><span class="popular-group-icon">' + icon(g[0]) + "</span>" +
         "<span><strong>" + g[1] + "</strong><small>" + g[2] + "</small></span></div>";

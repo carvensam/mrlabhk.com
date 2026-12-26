@@ -72,7 +72,7 @@ if featured_ids != [f"e{i:02d}" for i in range(1, 6)]:
 
 if popular.get("id") != "p01" or not popular.get("popular"):
     errors.append("popular plan p01 missing or not flagged popular")
-if popular.get("priceValue") != 1980 or popular.get("itemCount") != "超過88項":
+if popular.get("priceValue") != 1980 or popular.get("itemCount") != "超過79項":
     errors.append("popular plan price/item count mismatch")
 if len(popular.get("examSections") or []) != 17:
     errors.append("popular plan exam sections: expected 17")
