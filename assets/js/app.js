@@ -371,6 +371,20 @@
     if (popularRoot && POPULAR.length) popularRoot.innerHTML = popularBlock(POPULAR[0]);
     document.getElementById("featured-grid").innerHTML = featured.map(planCard).join("");
 
+    var dbRoot = document.getElementById("database-preview");
+    if (dbRoot) {
+      dbRoot.innerHTML = ITEMS.map(function (g, idx) {
+        var rows = g.items.map(function (it) {
+          return '<li><div class="db-item-head"><strong>' + esc(it.name) + "</strong><span>" + esc(it.en) + "</span></div>" +
+            "<p>" + esc(it.desc) + "</p></li>";
+        }).join("");
+        return '<details class="db-row"' + (idx === 0 ? " open" : "") + ">" +
+          '<summary><span class="db-row-title">' + esc(g.name) + '</span><span class="db-row-meta">' + g.items.length + " 項</span><i aria-hidden=\"true\"></i></summary>" +
+          '<div class="db-detail"><p class="db-intro">' + esc(g.intro) + '</p><ul class="db-items">' + rows + "</ul></div>" +
+        "</details>";
+      }).join("");
+    }
+
     var cats = [
       ["general", "一般／全身檢查", "基本指標、三高、肝腎功能、超聲波及心電圖", "lab"],
       ["abdominal", "腹腔相關檢查", "腹部超聲波、CT／MRI、胃腸鏡、肝臟健康", "scan"],
