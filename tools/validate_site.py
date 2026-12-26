@@ -46,11 +46,15 @@ for page in PAGES:
 
 plans = json.loads((ROOT / "data" / "plans.json").read_text(encoding="utf-8"))
 featured = load_js(ROOT / "data" / "featured.js", "FEATURED_DATA")
+popular = load_js(ROOT / "data" / "featured.js", "POPULAR_DATA")
 codes = [p["id"] for p in plans]
 if len(codes) != len(set(codes)):
     errors.append("duplicate plan ids")
+all_ids = [p["id"] for p in plans + featured + [popular]]
+if len(all_ids) != len(set(all_ids)):
+    errors.append("duplicate plan ids across plans/featured/popular")
 
-for item in plans + featured:
+for item in plans + featured + [popular]:
     extra = DROP_FIELDS.intersection(item)
     if extra:
         errors.append(f"{item.get('id')}: leftover fields {sorted(extra)}")
@@ -66,9 +70,23 @@ featured_ids = sorted(p["id"] for p in featured)
 if featured_ids != [f"e{i:02d}" for i in range(1, 6)]:
     errors.append(f"featured ids: expected e01-e05, got {featured_ids}")
 
-images = [p["image"] for p in plans + featured]
-if len(images) != 53:
-    errors.append(f"expected 53 image references, got {len(images)}")
+if popular.get("id") != "p01" or not popular.get("popular"):
+    errors.append("popular plan p01 missing or not flagged popular")
+if popular.get("priceValue") != 1980 or popular.get("itemCount") != "超過88項":
+    errors.append("popular plan price/item count mismatch")
+if len(popular.get("examSections") or []) != 17:
+    errors.append("popular plan exam sections: expected 17")
+popular_items = sum(len(s.get("items") or []) for s in popular.get("examSections") or [])
+if popular_items != 93:
+    errors.append(f"popular plan exam items: expected 93, got {popular_items}")
+if "我看過網頁，我想預約" not in (popular.get("whatsappText") or ""):
+    errors.append("popular plan WhatsApp preset text missing")
+if "DR70及其他腫瘤指標不能單獨確診或排除癌症" not in (popular.get("medicalNote") or ""):
+    errors.append("popular plan medical reminder missing")
+
+images = [p["image"] for p in plans + featured + [popular]]
+if len(images) != 54:
+    errors.append(f"expected 54 image references, got {len(images)}")
 if len(set(images)) != len(images):
     errors.append(f"duplicate image references: {[x for x, n in Counter(images).items() if n > 1]}")
 for rel in images:
@@ -96,7 +114,11 @@ for idx in range(1, 32):
 
 app = (ROOT / "assets" / "js" / "app.js").read_text(encoding="utf-8")
 for needle in ['WA_NUMBER = "85246151993"', "encodeURIComponent",
-               "無授權本平台代為 Booking", "plan-detail.html?id=", "showWhatsApp(p)"]:
+               "無授權本平台代為預約", "plan-detail.html?id=", "showWhatsApp(p)",
+               "MRLAB_LOCATIONS = \"中環、尖沙咀、佐敦、荃灣\"", "接受 WhatsApp 預約",
+               "whatsappText", "popularBlock", "\"popular-grid\"", "\"popular-plan\"",
+               "看過網站，我想預約。", "DR70及其他腫瘤指標不能單獨確診或排除癌症",
+               "renderFloatingWhatsApp", "wa-float"]:
     if needle not in app:
         errors.append(f"app.js missing expected string: {needle}")
 if "無授權本平台代訂" in app:
@@ -112,7 +134,7 @@ for rel in public_files:
         if term in text:
             errors.append(f"{rel}: contains unwanted wording {term!r}")
 
-print(f"pages={len(PAGES)} plans={len(plans)} featured={len(featured)} images={len(set(images))}")
+print(f"pages={len(PAGES)} plans={len(plans)} featured={len(featured)} popular=1 total={len(all_ids)} images={len(set(images))}")
 print(f"errors={len(errors)} warnings={len(warnings)}")
 for e in errors:
     print("ERROR:", e)

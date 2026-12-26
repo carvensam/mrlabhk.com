@@ -39,10 +39,14 @@
     "index": 6,
     "name": "時代醫療服務中心",
     "kind": "logo",
-    "url": "https://www.medtimes.com.hk/uploads/media/Letterhead_Medtimes%20Medical%20Group%20(GRP-LMG-YN-V2110)_OP-01.png",
+    "url": "https://www.medtimes.com.hk/uploads/80831541385583Website_logo.jpg",
+    "urls": [
+      "https://www.medtimes.com.hk/uploads/80831541385583Website_logo.jpg",
+      "https://www.medtimes.com.hk/frontend/web/images/moblie-logo.jpg"
+    ],
     "officialUrl": "https://www.medtimes.com.hk/",
-    "evidence": "Official site names 時代醫療集團有限公司 / Medtimes Medical Group Limited; transparent press logo asset.",
-    "confidence": "medium-high"
+    "evidence": "Official site header logo: medtimes Medical Group 時代醫療集團; replaces the earlier address letterhead image.",
+    "confidence": "high"
   },
   {
     "index": 7,

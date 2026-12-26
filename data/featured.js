@@ -900,3 +900,210 @@ window.FEATURED_DATA = [
     "whatsapp": "https://bit.ly/4fI70yb"
   }
 ];
+
+window.POPULAR_DATA = {
+  "id": "p01",
+  "code": "P01",
+  "category": "featured",
+  "categoryLabel": "最受歡迎",
+  "name": "MrLab 超過88項身體檢查（全腹腔超聲波＋全身癌指標DR70）",
+  "centre": "香港生物醫學核心化驗所",
+  "itemCount": "超過88項",
+  "price": "HK$1,980",
+  "priceValue": 1980,
+  "audience": [
+    "40歲或以上人士",
+    "經常熬夜、食外賣、飲酒人士尤其需要定期檢查",
+    "可用醫療券"
+  ],
+  "highlight": "全腹腔超聲波檢查＋DR70 癌症風險指標，超過88項全身檢查，可用醫療券",
+  "examSections": [
+    {
+      "title": "全腹腔超聲波檢查",
+      "items": [
+        "肝臟超聲波",
+        "膽囊超聲波",
+        "脾臟超聲波",
+        "胰臟超聲波",
+        "腎臟超聲波",
+        "膀胱超聲波",
+        "男士：前列腺超聲波",
+        "女士：子宮超聲波",
+        "女士：卵巢超聲波"
+      ]
+    },
+    {
+      "title": "DR70 癌症風險指標",
+      "items": [
+        "皮膚癌",
+        "胃癌",
+        "胰臟癌",
+        "直腸癌",
+        "口腔癌",
+        "甲狀腺癌",
+        "肺癌",
+        "肝癌",
+        "大腸癌",
+        "乳癌",
+        "食道癌",
+        "前列腺癌（男性）",
+        "卵巢癌（女性）",
+        "子宮頸癌（女性）"
+      ]
+    },
+    {
+      "title": "基本體格資料",
+      "items": [
+        "身高 HT",
+        "體重 WT",
+        "血壓 BP",
+        "體質指數 BMI",
+        "詳細健康問卷 Thorough Medical Questionnaire",
+        "脈搏 Pulse"
+      ]
+    },
+    {
+      "title": "血小板",
+      "items": [
+        "血小板計數 Platelet Count"
+      ]
+    },
+    {
+      "title": "糖尿病",
+      "items": [
+        "空腹血糖 Glucose, Fasting"
+      ]
+    },
+    {
+      "title": "肝功能",
+      "items": [
+        "總蛋白 Total Protein",
+        "白蛋白 Albumin",
+        "球蛋白 Globulin",
+        "白蛋白及球蛋白比率 Albumin/Globulin Ratio",
+        "膽紅素（總）Bilirubin (Total)",
+        "膽紅素（直接）Bilirubin (Direct)",
+        "膽紅素（間接）Bilirubin (Indirect)",
+        "鹼性磷酸酶 Alkaline Phosphatase",
+        "丙種谷氨酰轉移酶 Gamma Glutamyl Transferase (GGT)",
+        "谷草轉氨酶 Aspartate Aminotransferase (SGOT/AST)",
+        "谷丙轉氨酶 Alanine Aminotransferase (SGPT/ALT)"
+      ]
+    },
+    {
+      "title": "類風濕",
+      "items": [
+        "類風濕因子 RA Factor"
+      ]
+    },
+    {
+      "title": "痛風",
+      "items": [
+        "尿酸 Uric Acid"
+      ]
+    },
+    {
+      "title": "腸癌評估",
+      "items": [
+        "大便隱血 Stool Occult Blood"
+      ]
+    },
+    {
+      "title": "血紅素及紅血球指數",
+      "items": [
+        "血色素 Haemoglobin",
+        "紅血球數目 RBC count",
+        "紅血球容積比 Hematocrit",
+        "紅血球平均容量 MCV",
+        "平均紅血球血色素 MCH",
+        "平均紅血球血色素濃度 MCHC",
+        "紅血球體積分佈寬度 RDW"
+      ]
+    },
+    {
+      "title": "白血球及分類計數",
+      "items": [
+        "白血球計數 WBC count",
+        "嗜中性白血球 Neutrophils",
+        "淋巴球 Lymphocytes",
+        "單核球 Monocytes",
+        "嗜酸性白血球 Eosinophils",
+        "嗜鹼性白血球 Basophils"
+      ]
+    },
+    {
+      "title": "尿液常規檢查",
+      "items": [
+        "尿液顏色 Urine Color",
+        "尿液外觀 Urine Appearance",
+        "尿液膽質原 Urine Urobilinogen",
+        "尿液紅血球 Urine Red Blood Cells (Haemoglobin)",
+        "尿液膽紅素 Urine Bilirubin",
+        "尿液酮 Urine Ketones",
+        "尿液葡萄糖 Urine Glucose",
+        "尿液蛋白 Urine Protein",
+        "尿液酸鹼度 Urine pH",
+        "尿液亞硝酸鹽 Urine Nitrite",
+        "尿液白血球 Urine Leucocyte (WBC)",
+        "尿液比重 Urine Specific Gravity (S.G.)"
+      ]
+    },
+    {
+      "title": "顯微鏡分析",
+      "items": [
+        "尿液紅血球計數 Urine Red Blood Cells Count",
+        "尿液白血球計數 Urine White Blood Cells Count",
+        "尿液表皮細胞 Urine Epithelial Cells",
+        "尿液結晶體 Urine Crystals",
+        "尿液管型 Urine Casts",
+        "尿液黏液 Urine Mucus"
+      ]
+    },
+    {
+      "title": "大便常規檢查",
+      "items": [
+        "大便顏色 Stool Color",
+        "大便硬度 Stool Consistency",
+        "大便紅血球 Stool Red Blood Cell",
+        "大便膿細胞（白血球）Stool Pus (WBC)",
+        "大便蟲卵 Stool Ova"
+      ]
+    },
+    {
+      "title": "腎功能",
+      "items": [
+        "尿素 Urea",
+        "肌酸酐 Creatinine",
+        "鈉 Sodium",
+        "鉀 Potassium",
+        "氯化物 Chloride",
+        "尿酸 Uric Acid",
+        "估計腎絲球過濾率 Estimated Glomerular Filtration Rate"
+      ]
+    },
+    {
+      "title": "血脂及心血管疾病",
+      "items": [
+        "總膽固醇 Cholesterol, Total",
+        "高密度膽固醇 Cholesterol, HDL",
+        "低密度膽固醇 Cholesterol, LDL",
+        "三酸甘油脂 Triglycerides"
+      ]
+    },
+    {
+      "title": "報告",
+      "items": [
+        "專人講解報告"
+      ]
+    }
+  ],
+  "locations": [],
+  "medicalNote": "DR70及其他腫瘤指標不能單獨確診或排除癌症，也不能替代按個人風險安排的醫療評估。",
+  "authorised": false,
+  "bookingMode": "source-enquiry",
+  "featured": true,
+  "popular": true,
+  "imageKind": "poster",
+  "image": "assets/images/mrlab-popular-88.jpg",
+  "whatsappText": "我看過網頁，我想預約【超過88項身體檢查（全腹腔超聲波＋全身癌指標DR70）】，最快幾時有位？"
+};
