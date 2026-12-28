@@ -5,8 +5,8 @@
  * 留空則不會向 Google／Meta 發出任何請求。
  */
 window.MRLAB_TRACKING = {
-  ga4Id: "",
-  metaPixelId: ""
+  ga4Id: "G-DY7YZGMYTC",
+  metaPixelId: "1171976785679545"
 };
 (function () {
   "use strict";
