@@ -810,6 +810,34 @@ svg { flex-shrink: 0; }
 .medical-reminder h2 { margin: 0 0 4px; font-size: 12.5px; font-weight: 700; color: var(--ink-500); border: 0; padding: 0; }
 .medical-reminder p { margin: 0; font-size: 12px; line-height: 1.65; color: var(--ink-500); }
 
+/* ---------- FAQ (GEO / SEO) ---------- */
+.faq-list { display: grid; gap: 12px; max-width: 900px; margin-inline: auto; }
+.faq-item {
+  background: #fff; border: 1px solid var(--line); border-radius: var(--radius-m);
+  box-shadow: var(--shadow-xs); overflow: hidden; transition: border-color .18s;
+}
+.faq-item[open] { border-color: var(--teal-500); box-shadow: var(--shadow-sm); }
+.faq-item summary {
+  list-style: none; cursor: pointer; padding: 18px 22px;
+  display: flex; align-items: center; justify-content: space-between; gap: 14px;
+  font-size: 16px; font-weight: 700; color: var(--navy-900); line-height: 1.45;
+}
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-plus {
+  width: 28px; height: 28px; flex: 0 0 28px; border-radius: 50%;
+  background: var(--teal-100); color: var(--teal-700);
+  display: grid; place-items: center; font-weight: 800; font-size: 18px;
+  transition: transform .18s;
+}
+.faq-item[open] .faq-plus { transform: rotate(45deg); }
+.faq-answer {
+  padding: 0 22px 18px; font-size: 14.5px; color: var(--ink-700); line-height: 1.75;
+  border-top: 1px dashed var(--line); padding-top: 14px;
+}
+.faq-answer p { margin: 0 0 8px; }
+.faq-answer p:last-child { margin-bottom: 0; }
+.faq-answer strong { color: var(--navy-900); }
+
 /* ---------- footer ---------- */
 .site-footer {
   background: var(--navy-950); color: rgba(255,255,255,.76);

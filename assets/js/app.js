@@ -810,6 +810,37 @@
     }
     document.title = p.name + " | MR Lab 化驗所優惠站";
 
+    // Dynamic SEO & JSON-LD schema for GEO / AI Search visibility
+    var metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) metaDesc.setAttribute("content", p.name + "（" + money(p) + "，" + p.centre + "）。" + (p.highlight || "清晰列明檢查項目、適用對象及分店資訊。"));
+    var canonical = document.querySelector('link[rel="canonical"]');
+    if (canonical) canonical.setAttribute("href", "https://www.mrlabhk.com/plan-detail.html?id=" + encodeURIComponent(p.id));
+    var oldSchema = document.getElementById("planJsonLd");
+    if (oldSchema) oldSchema.remove();
+    var schemaEl = document.createElement("script");
+    schemaEl.id = "planJsonLd";
+    schemaEl.type = "application/ld+json";
+    schemaEl.textContent = JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "MedicalTestPanel",
+      "name": p.name,
+      "description": p.highlight || p.name,
+      "url": "https://www.mrlabhk.com/plan-detail.html?id=" + encodeURIComponent(p.id),
+      "image": "https://www.mrlabhk.com/" + p.image,
+      "offers": {
+        "@type": "Offer",
+        "price": String(p.priceValue || ""),
+        "priceCurrency": "HKD",
+        "availability": "https://schema.org/InStock",
+        "url": "https://www.mrlabhk.com/plan-detail.html?id=" + encodeURIComponent(p.id)
+      },
+      "provider": {
+        "@type": "MedicalOrganization",
+        "name": p.centre
+      }
+    });
+    document.head.appendChild(schemaEl);
+
     var audience = (p.audience || []).map(function (a) {
       return "<li>" + icon("check") + "<span>" + esc(a) + "</span></li>";
     }).join("");
