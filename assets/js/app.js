@@ -321,6 +321,39 @@
     return p.price || "n.a.";
   }
 
+  var lbState = { scale: 1, x: 0, y: 0, min: 1, max: 4 };
+
+  function updateLightboxTransform() {
+    var img = document.getElementById("lightboxImg");
+    var stage = document.getElementById("lightboxStage");
+    var label = document.getElementById("lbZoomLabel");
+    var outBtn = document.getElementById("lbZoomOut");
+    var inBtn = document.getElementById("lbZoomIn");
+    if (!img) return;
+    if (lbState.scale <= 1.001) {
+      lbState.scale = 1;
+      lbState.x = 0;
+      lbState.y = 0;
+    }
+    img.style.transform = "translate(" + lbState.x + "px, " + lbState.y + "px) scale(" + lbState.scale + ")";
+    if (label) label.textContent = Math.round(lbState.scale * 100) + "%";
+    if (stage) stage.classList.toggle("is-zoomed", lbState.scale > 1);
+    if (outBtn) outBtn.disabled = lbState.scale <= lbState.min;
+    if (inBtn) inBtn.disabled = lbState.scale >= lbState.max;
+  }
+
+  function setLightboxScale(nextScale) {
+    lbState.scale = Math.max(lbState.min, Math.min(lbState.max, Math.round(nextScale * 100) / 100));
+    updateLightboxTransform();
+  }
+
+  function resetLightboxZoom() {
+    lbState.scale = 1;
+    lbState.x = 0;
+    lbState.y = 0;
+    updateLightboxTransform();
+  }
+
   function ensureLightbox() {
     var lb = document.getElementById("posterLightbox");
     if (lb) return lb;
@@ -331,14 +364,106 @@
     lb.setAttribute("aria-modal", "true");
     lb.setAttribute("aria-label", "原裝單張預覽");
     lb.innerHTML = '<div class="lightbox-inner">' +
-      '<button type="button" class="lightbox-close" id="lightboxClose" aria-label="關閉預覽">&times;</button>' +
-      '<img id="lightboxImg" alt="原裝單張放大圖">' +
+      '<div class="lightbox-toolbar">' +
+        '<div class="lightbox-controls">' +
+          '<button type="button" class="lightbox-btn" id="lbZoomOut" aria-label="縮小圖片">－</button>' +
+          '<span class="lightbox-zoom-label" id="lbZoomLabel">100%</span>' +
+          '<button type="button" class="lightbox-btn" id="lbZoomIn" aria-label="放大圖片">＋</button>' +
+          '<button type="button" class="lightbox-btn" id="lbReset" aria-label="重設大小">重設</button>' +
+        "</div>" +
+        '<span class="lightbox-hint">滾輪或雙指縮放・放大後可拖曳移動</span>' +
+        '<button type="button" class="lightbox-close" id="lightboxClose" aria-label="關閉預覽">&times;</button>' +
+      "</div>" +
+      '<div class="lightbox-stage" id="lightboxStage">' +
+        '<img id="lightboxImg" alt="原裝單張放大圖" draggable="false">' +
+      "</div>" +
       "</div>";
     document.body.appendChild(lb);
-    function close() { lb.classList.remove("open"); }
+
+    function close() {
+      lb.classList.remove("open");
+      document.body.style.overflow = "";
+    }
     lb.addEventListener("click", function (e) { if (e.target === lb) close(); });
     document.getElementById("lightboxClose").addEventListener("click", close);
-    document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+    document.getElementById("lbZoomIn").addEventListener("click", function () { setLightboxScale(lbState.scale + 0.5); });
+    document.getElementById("lbZoomOut").addEventListener("click", function () { setLightboxScale(lbState.scale - 0.5); });
+    document.getElementById("lbReset").addEventListener("click", resetLightboxZoom);
+    document.addEventListener("keydown", function (e) {
+      if (!lb.classList.contains("open")) return;
+      if (e.key === "Escape") close();
+      else if (e.key === "+" || e.key === "=") setLightboxScale(lbState.scale + 0.5);
+      else if (e.key === "-") setLightboxScale(lbState.scale - 0.5);
+      else if (e.key === "0") resetLightboxZoom();
+    });
+
+    var stage = document.getElementById("lightboxStage");
+    stage.addEventListener("wheel", function (e) {
+      e.preventDefault();
+      var delta = e.deltaY < 0 ? 0.25 : -0.25;
+      setLightboxScale(lbState.scale + delta);
+    }, { passive: false });
+
+    stage.addEventListener("dblclick", function () {
+      if (lbState.scale > 1.1) resetLightboxZoom();
+      else setLightboxScale(2);
+    });
+
+    // Pointer drag (mouse & single-finger touch)
+    var dragging = false;
+    var startX = 0, startY = 0, origX = 0, origY = 0;
+    var activePointers = {};
+    var pinchStartDist = 0, pinchStartScale = 1;
+
+    function pointerDist() {
+      var keys = Object.keys(activePointers);
+      if (keys.length < 2) return 0;
+      var a = activePointers[keys[0]];
+      var b = activePointers[keys[1]];
+      return Math.hypot(a.x - b.x, a.y - b.y);
+    }
+
+    stage.addEventListener("pointerdown", function (e) {
+      stage.setPointerCapture(e.pointerId);
+      activePointers[e.pointerId] = { x: e.clientX, y: e.clientY };
+      if (Object.keys(activePointers).length === 2) {
+        dragging = false;
+        pinchStartDist = pointerDist();
+        pinchStartScale = lbState.scale;
+      } else if (lbState.scale > 1) {
+        dragging = true;
+        startX = e.clientX;
+        startY = e.clientY;
+        origX = lbState.x;
+        origY = lbState.y;
+        stage.classList.add("is-dragging");
+      }
+    });
+
+    stage.addEventListener("pointermove", function (e) {
+      if (!activePointers[e.pointerId]) return;
+      activePointers[e.pointerId] = { x: e.clientX, y: e.clientY };
+      if (Object.keys(activePointers).length === 2 && pinchStartDist > 0) {
+        var dist = pointerDist();
+        setLightboxScale(pinchStartScale * (dist / pinchStartDist));
+      } else if (dragging && lbState.scale > 1) {
+        lbState.x = origX + (e.clientX - startX);
+        lbState.y = origY + (e.clientY - startY);
+        updateLightboxTransform();
+      }
+    });
+
+    function endPointer(e) {
+      delete activePointers[e.pointerId];
+      if (Object.keys(activePointers).length < 2) pinchStartDist = 0;
+      if (Object.keys(activePointers).length === 0) {
+        dragging = false;
+        stage.classList.remove("is-dragging");
+      }
+    }
+    stage.addEventListener("pointerup", endPointer);
+    stage.addEventListener("pointercancel", endPointer);
+
     return lb;
   }
 
@@ -347,7 +472,9 @@
     var img = document.getElementById("lightboxImg");
     img.src = src;
     img.alt = alt || "原裝單張放大圖";
+    resetLightboxZoom();
     lb.classList.add("open");
+    document.body.style.overflow = "hidden";
   }
 
   function renderHeader() {
@@ -716,10 +843,8 @@
         : '<a class="btn btn--outline btn--small btn--block" href="#exam-title">查看檢查內容</a>') +
     "</div>";
 
-    var posterBar = isPoster(p)
-      ? '<div class="poster-view"><span>如需查閱原裝宣傳單張，可點擊右側按鈕於本頁放大瀏覽：</span>' +
-        '<button type="button" class="poster-btn" id="openPosterBtn">' + icon("zoom") + " 放大查看原裝單張</button></div>"
-      : "";
+    var posterBar = '<div class="poster-view"><span>點擊上方圖片或右側按鈕，即可使用放大工具細閱圖片內容：</span>' +
+        '<button type="button" class="poster-btn" id="openPosterBtn">' + icon("zoom") + " 放大查看圖片</button></div>";
 
     var examSectionHtml = '<h2 id="exam-title">檢查內容</h2>' +
       (exams
@@ -770,7 +895,8 @@
       });
     }
     var detailCover = document.getElementById("detailCoverImg");
-    if (detailCover && isPoster(p)) {
+    if (detailCover) {
+      detailCover.style.cursor = "zoom-in";
       detailCover.addEventListener("click", function () {
         openLightbox(p.image, p.name + " 原裝單張");
       });
