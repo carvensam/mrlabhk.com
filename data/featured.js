@@ -249,7 +249,6 @@ window.FEATURED_DATA = [
       "所有化驗均交由香港化驗所進行",
       "每一份報告都如實反映檢查結果"
     ],
-    "coverImage": "assets/images/cover-e01.jpg",
     "whatsappText": "你好，我從網站看到【MrLab 79項身體檢查（全腹腔超聲波＋DR-70 癌症風險血液檢測）】（E01，HK$1,980），想查詢最新時段及預約。",
     "tagline": "成人 40+ 全面基準篩查"
   },
@@ -480,7 +479,6 @@ window.FEATURED_DATA = [
       "所有化驗均交由香港化驗所進行",
       "每一份報告都如實反映檢查結果"
     ],
-    "coverImage": "assets/images/cover-e02.jpg",
     "whatsappText": "你好，我從網站看到【MrLab 78項女士核心檢查】（E02，HK$1,980），想查詢最新時段及預約。",
     "tagline": "女士專屬婦科與核心篩查"
   },
@@ -686,7 +684,6 @@ window.FEATURED_DATA = [
       "所有化驗均交由香港化驗所進行",
       "每一份報告都如實反映檢查結果"
     ],
-    "coverImage": "assets/images/cover-e03.jpg",
     "whatsappText": "你好，我從網站看到【MrLab 性健康病毒篩查及全面體檢】（E03，HK$1,680），想查詢最新時段及預約。",
     "tagline": "高私隱度病毒篩查連全面指標"
   },
@@ -912,7 +909,6 @@ window.FEATURED_DATA = [
       "所有化驗均交由香港化驗所進行",
       "每一份報告都如實反映檢查結果"
     ],
-    "coverImage": "assets/images/cover-e04.jpg",
     "whatsappText": "你好，我從網站看到【MrLab 74項上腹腔身體檢查】（E04，HK$2,380），想查詢最新時段及預約。",
     "tagline": "上腹腔超聲波及肝膽重點檢查"
   },
@@ -1129,7 +1125,6 @@ window.FEATURED_DATA = [
       "所有化驗均交由香港化驗所進行",
       "每一份報告都如實反映檢查結果"
     ],
-    "coverImage": "assets/images/cover-e05.jpg",
     "whatsappText": "你好，我從網站看到【MrLab 59項御守耆年重點身體檢查】（E05，HK$1,780），想查詢最新時段及預約。",
     "tagline": "50歲或以上心肺及血管重點檢查"
   }
@@ -1386,6 +1381,5 @@ window.POPULAR_DATA = {
     "所有化驗均交由香港化驗所進行",
     "每一份報告都如實反映檢查結果"
   ],
-  "coverImage": "assets/images/cover-p01.jpg",
   "tagline": "旗艦熱門推介｜一次涵蓋超聲波＋DR-70"
 };

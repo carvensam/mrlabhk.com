@@ -296,9 +296,10 @@
 
   function planImage(p) {
     var src = cardCoverSrc(p);
-    var alt = p.name + " 封面圖";
+    var poster = isPoster(p);
+    var alt = p.name + " 優惠圖";
     return '<a class="card-link" href="plan-detail.html?id=' + encodeURIComponent(p.id) + '" aria-label="' + esc("查看計劃詳情：" + p.name) + '">' +
-      '<img class="card-img" src="' + esc(src) + '" alt="' + esc(alt) + '" loading="lazy"></a>';
+      '<img class="card-img' + (poster ? " card-img--poster" : "") + '" src="' + esc(src) + '" alt="' + esc(alt) + '" loading="lazy"></a>';
   }
 
   function waText(p) {
@@ -352,6 +353,7 @@
   function renderHeader() {
     var page = document.body.dataset.page || "";
     var navPage = page === "home" ? "index" : page;
+    var isPartner = page === "partner";
     var items = [
       ["index", "首頁", "index.html"],
       ["plans", "體檢計劃", "plans.html"],
@@ -371,7 +373,7 @@
         "</a>" +
         '<nav class="main-nav" id="mainNav" aria-label="主導覽">' + nav + "</nav>" +
         '<div class="header-actions-mobile">' +
-          '<a class="header-cta" aria-label="WhatsApp 查詢" href="' + buildWaUrl(HEADER_WA_TEXT) + '" target="_blank" rel="noopener" data-track="whatsapp" data-track-source="header">' + icon("whatsapp") + '<span class="header-cta-label">WhatsApp 查詢</span></a>' +
+          (isPartner ? "" : '<a class="header-cta" aria-label="WhatsApp 查詢" href="' + buildWaUrl(HEADER_WA_TEXT) + '" target="_blank" rel="noopener" data-track="whatsapp" data-track-source="header">' + icon("whatsapp") + '<span class="header-cta-label">WhatsApp 查詢</span></a>') +
           '<button class="nav-toggle" id="navToggle" type="button" aria-label="開啟選單" aria-expanded="false">&#9776;</button>' +
         "</div>" +
       "</div>";
@@ -386,6 +388,7 @@
   }
 
   function renderFloatingWhatsApp() {
+    if (document.body.dataset.page === "partner") return;
     if (!document.getElementById("waFloat")) {
       var link = document.createElement("a");
       link.id = "waFloat";
@@ -414,6 +417,7 @@
   }
 
   function renderFooter() {
+    var isPartner = document.body.dataset.page === "partner";
     document.getElementById("site-footer").innerHTML =
       '<div class="container">' +
         '<div class="footer-grid">' +
@@ -421,8 +425,10 @@
             '<p class="disclaimer">為香港市民搜羅清晰透明的體檢優惠資訊，涵蓋計劃內容、體檢中心及服務地點。本站只提供資訊查閱，不提供診斷、治療或醫療建議。</p></div>' +
           '<div><h4>網站導覽</h4><ul><li><a href="index.html">首頁</a></li><li><a href="plans.html">全部體檢計劃</a></li><li><a href="centres.html">體檢中心列表</a></li><li><a href="items.html">體檢項目解說</a></li><li><a href="about.html">關於我們</a></li><li><a href="partner.html">加入我們</a></li></ul></div>' +
           '<div><h4>熱門分類</h4><ul><li><a href="plans.html?cat=featured">精選優惠</a></li><li><a href="plans.html?cat=general">一般／全身</a></li><li><a href="plans.html?cat=abdominal">腹腔相關</a></li><li><a href="plans.html?cat=women">女性檢查</a></li><li><a href="plans.html?cat=cancer">癌症相關</a></li></ul></div>' +
-          '<div><h4>快速查詢及預約</h4><ul><li>官方 WhatsApp / 電話：</li><li class="footer-phone">' + PHONE_DISPLAY + '</li><li>辦公時間：09:00–17:30（星期一至日及公眾假期）</li></ul>' +
-            '<a class="btn btn--whatsapp btn--small" style="margin-top:10px" href="' + buildWaUrl(FLOATING_WA_TEXT) + '" target="_blank" rel="noopener" data-track="whatsapp" data-track-source="footer">' + icon("whatsapp") + " WhatsApp 查詢</a></div>" +
+          (isPartner
+            ? '<div><h4>商戶合作申請</h4><ul><li>請於本頁填寫商戶合作申請表，我們將盡快聯絡跟進。</li><li>辦公時間：09:00–17:30（星期一至日及公眾假期）</li></ul></div>'
+            : '<div><h4>快速查詢及預約</h4><ul><li>官方 WhatsApp / 電話：</li><li class="footer-phone">' + PHONE_DISPLAY + '</li><li>辦公時間：09:00–17:30（星期一至日及公眾假期）</li></ul>' +
+              '<a class="btn btn--whatsapp btn--small" style="margin-top:10px" href="' + buildWaUrl(FLOATING_WA_TEXT) + '" target="_blank" rel="noopener" data-track="whatsapp" data-track-source="footer">' + icon("whatsapp") + " WhatsApp 查詢</a></div>") +
         "</div>" +
         '<div class="footer-bottom"><span>© ' + new Date().getFullYear() + ' MR Lab 化驗所優惠站. All rights reserved.</span>' +
           '<span>本站只提供優惠資訊，不提供診斷、治療或醫療建議。</span></div>' +
@@ -727,7 +733,7 @@
         bookingBadge(p) + "</div>" +
         "<h1>" + esc(p.name) + "</h1><p>" + esc(p.centre) + (p.itemCount ? " · " + esc(p.itemCount) : "") + " · " + esc(money(p)) + "</p></div></div>" +
       '<div class="container section section--tight">' + quickBar + '<div class="detail-layout"><div class="detail-main">' +
-        '<img class="detail-cover-img" src="' + esc(cardCoverSrc(p)) + '" alt="' + esc(p.name) + '">' +
+        '<img class="detail-cover-img' + (isPoster(p) ? " detail-cover-img--poster" : "") + '" id="detailCoverImg" src="' + esc(cardCoverSrc(p)) + '" alt="' + esc(p.name) + '">' +
         '<div class="detail-content">' +
           posterBar +
           "<h2>基本資料</h2><dl class=\"kv\">" +
@@ -760,6 +766,12 @@
     var posterBtn = document.getElementById("openPosterBtn");
     if (posterBtn) {
       posterBtn.addEventListener("click", function () {
+        openLightbox(p.image, p.name + " 原裝單張");
+      });
+    }
+    var detailCover = document.getElementById("detailCoverImg");
+    if (detailCover && isPoster(p)) {
+      detailCover.addEventListener("click", function () {
         openLightbox(p.image, p.name + " 原裝單張");
       });
     }
@@ -848,6 +860,71 @@
     apply();
   }
 
+  function initPartnerForm() {
+    var form = document.getElementById("partnerForm");
+    if (!form) return;
+    var status = document.getElementById("partnerStatus");
+    var btn = document.getElementById("ptSubmit");
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (document.getElementById("ptHoney").value) return;
+      var merchantName = document.getElementById("ptMerchant").value.trim();
+      var merchantAddress = document.getElementById("ptAddress").value.trim();
+      var merchantPhone = document.getElementById("ptPhone").value.trim();
+      var contactName = document.getElementById("ptContact").value.trim();
+      var merchantEmail = document.getElementById("ptEmail").value.trim();
+      if (!merchantName || !merchantAddress || !merchantPhone || !contactName || !merchantEmail) {
+        status.className = "booking-status booking-error";
+        status.textContent = "請填妥所有必填欄位。";
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = "提交中…";
+      status.className = "booking-status";
+      status.textContent = "正在傳送合作申請資料…";
+
+      var payload = {
+        _subject: "商戶合作申請｜" + merchantName,
+        _template: "table",
+        _captcha: "false",
+        "商戶名": merchantName,
+        "地址": merchantAddress,
+        "聯絡電話": merchantPhone,
+        "聯絡人名": contactName,
+        "Email Address": merchantEmail,
+        "提交時間": new Date().toLocaleString("zh-HK", { timeZone: "Asia/Hong_Kong" })
+      };
+
+      var ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+      var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 8000) : null;
+
+      fetch("https://formsubmit.co/ajax/" + BOOKING_EMAIL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        signal: ctrl ? ctrl.signal : undefined,
+        body: JSON.stringify(payload)
+      }).then(function (r) {
+        if (timer) clearTimeout(timer);
+        return r.json().catch(function () { return {}; }).then(function (d) { return { ok: r.ok, data: d || {} }; });
+      }).then(function (res) {
+        var ok = res.ok && String(res.data.success).toLowerCase() !== "false";
+        if (!ok) throw new Error(res.data.message || "submit failed");
+        form.style.display = "none";
+        status.className = "booking-status booking-success";
+        status.innerHTML = "<strong>已收到貴商戶的合作申請</strong>" +
+          "<p>感謝 <strong>" + esc(contactName) + "</strong>（" + esc(merchantName) + "）提交資料，我們將盡快透過電郵（" + esc(merchantEmail) + "）或電話（" + esc(merchantPhone) + "）聯絡跟進。</p>";
+      }).catch(function () {
+        if (timer) clearTimeout(timer);
+        btn.disabled = false;
+        btn.textContent = "提交商戶合作申請";
+        status.className = "booking-status booking-error";
+        status.textContent = "提交時暫時未能完成，請稍後再試一次，或確認所有資料格式正確。";
+      });
+    });
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
     renderHeader();
     renderFooter();
@@ -858,5 +935,6 @@
     else if (page === "detail") initDetail();
     else if (page === "centres") initCentres();
     else if (page === "items") initItems();
+    else if (page === "partner") initPartnerForm();
   });
 })();
