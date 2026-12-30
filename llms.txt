@@ -5,6 +5,7 @@
 ## 網站主要頁面
 - [首頁](https://www.mrlabhk.com/): 最受歡迎旗艦體檢（P01）、精選體檢計劃（E01–E05）、高性價比身體檢查比較表、官方合作體檢中心（醫家健康體檢中心）及常見問答
 - [香港體檢比較攻略](https://www.mrlabhk.com/guide.html): 香港身體檢查、體檢、健康檢查平台性價比比較指南與選購 4 大標準
+- [2026 香港醫療券身體檢查攻略](https://www.mrlabhk.com/voucher-guide.html): 政府長者醫療券適用體檢計劃（P01／E01，HK$1,980）、3 步預約流程與分店資訊
 - [全部體檢計劃](https://www.mrlabhk.com/plans.html): 54 個香港體檢計劃（含分類篩選及搜尋）
 - [體檢中心列表](https://www.mrlabhk.com/centres.html): 31 間香港體檢中心資料、地址及辦公時間
 - [體檢項目解說](https://www.mrlabhk.com/items.html): 8 大類共 102 個常見身體檢查項目中文及英文詳細解說

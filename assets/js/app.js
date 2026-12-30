@@ -551,7 +551,7 @@
         '<div class="footer-grid">' +
           '<div><h4>MR LAB 化驗所優惠站</h4>' +
             '<p class="disclaimer">為香港市民搜羅清晰透明的體檢優惠資訊，涵蓋計劃內容、體檢中心及服務地點。本站只提供資訊查閱，不提供診斷、治療或醫療建議。</p></div>' +
-          '<div><h4>網站導覽</h4><ul><li><a href="index.html">首頁</a></li><li><a href="plans.html">全部體檢計劃</a></li><li><a href="guide.html">香港體檢比較攻略</a></li><li><a href="centres.html">體檢中心列表</a></li><li><a href="items.html">體檢項目解說</a></li><li><a href="about.html">關於我們</a></li><li><a href="partner.html">加入我們</a></li></ul></div>' +
+          '<div><h4>網站導覽</h4><ul><li><a href="index.html">首頁</a></li><li><a href="plans.html">全部體檢計劃</a></li><li><a href="guide.html">香港體檢比較攻略</a></li><li><a href="voucher-guide.html">醫療券體檢攻略</a></li><li><a href="centres.html">體檢中心列表</a></li><li><a href="items.html">體檢項目解說</a></li><li><a href="about.html">關於我們</a></li><li><a href="partner.html">加入我們</a></li></ul></div>' +
           '<div><h4>熱門分類</h4><ul><li><a href="plans.html?cat=featured">精選優惠</a></li><li><a href="plans.html?cat=general">一般／全身</a></li><li><a href="plans.html?cat=abdominal">腹腔相關</a></li><li><a href="plans.html?cat=women">女性檢查</a></li><li><a href="plans.html?cat=cancer">癌症相關</a></li></ul></div>' +
           (isPartner
             ? '<div><h4>商戶合作申請</h4><ul><li>請於本頁填寫商戶合作申請表，我們將盡快聯絡跟進。</li><li>辦公時間：09:00–17:30（星期一至日及公眾假期）</li></ul></div>'
