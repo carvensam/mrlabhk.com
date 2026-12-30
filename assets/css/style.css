@@ -813,6 +813,36 @@ svg { flex-shrink: 0; }
 .medical-reminder h2 { margin: 0 0 4px; font-size: 12.5px; font-weight: 700; color: var(--ink-500); border: 0; padding: 0; }
 .medical-reminder p { margin: 0; font-size: 12px; line-height: 1.65; color: var(--ink-500); }
 
+/* ---------- AIO comparison table & summary ---------- */
+.aio-summary-box {
+  background: linear-gradient(135deg, #f0fbfa 0%, #ffffff 100%);
+  border: 1px solid #b5e0dc; border-left: 5px solid var(--teal-600);
+  border-radius: var(--radius-m); padding: 24px 26px; box-shadow: var(--shadow-xs);
+}
+.aio-summary-box h2 { margin: 0 0 10px; font-size: clamp(20px, 2.4vw, 26px); color: var(--navy-900); }
+.aio-summary-box p { margin: 0; font-size: 15px; line-height: 1.78; color: var(--ink-700); }
+.aio-summary-box strong { color: var(--navy-900); }
+.table-wrap {
+  overflow-x: auto; margin: 18px 0 24px;
+  border: 1px solid var(--line); border-radius: var(--radius-s); background: #fff;
+}
+.compare-table {
+  width: 100%; border-collapse: collapse; min-width: 680px; font-size: 14px;
+}
+.compare-table th {
+  text-align: left; padding: 13px 14px; background: var(--navy-900); color: #fff;
+  font-weight: 700; white-space: nowrap;
+}
+.compare-table td {
+  padding: 13px 14px; border-top: 1px solid var(--line); color: var(--ink-700);
+  vertical-align: top; line-height: 1.55;
+}
+.compare-table tbody tr:nth-child(even) { background: var(--ice-50); }
+.compare-table tbody tr:hover { background: var(--teal-100); }
+.compare-table td strong { color: var(--navy-900); }
+.guide-steps { padding-left: 20px; display: grid; gap: 10px; }
+.guide-steps li { color: var(--ink-700); font-size: 15px; }
+
 /* ---------- FAQ (GEO / SEO) ---------- */
 .faq-list { display: grid; gap: 12px; max-width: 900px; margin-inline: auto; }
 .faq-item {
