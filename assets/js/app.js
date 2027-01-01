@@ -55,6 +55,13 @@
     cancer: "癌症相關"
   };
 
+  var CAT_TOP_CODES = {
+    general: ["P01", "E01", "E02"],
+    abdominal: ["P01", "E01"],
+    women: ["E02"],
+    cancer: ["P01", "E01", "E02"]
+  };
+
   function esc(v) {
     return String(v == null ? "" : v)
       .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
@@ -67,6 +74,11 @@
 
   function findPlan(id) {
     for (var i = 0; i < ALL.length; i++) if (ALL[i].id === id) return ALL[i];
+    return null;
+  }
+
+  function findPlanByCode(code) {
+    for (var i = 0; i < ALL.length; i++) if (ALL[i].code === code) return ALL[i];
     return null;
   }
 
@@ -773,11 +785,22 @@
     function apply() {
       var q = (search.value || "").trim().toLowerCase();
       chips.forEach(function (c) { c.classList.toggle("active", c.dataset.cat === cat); });
-      var list = GRID_PLANS.filter(function (p) {
-        if (cat !== "all" && p.category !== cat) return false;
-        return matches(p, q);
-      });
-      var showPopular = !!(popular && popularRoot && (cat === "all" || cat === "featured") && matches(popular, q));
+      var list, showPopular;
+      if (CAT_TOP_CODES[cat]) {
+        var tops = CAT_TOP_CODES[cat].map(findPlanByCode).filter(function (p) {
+          return p && matches(p, q);
+        });
+        list = tops.concat(GRID_PLANS.filter(function (p) {
+          return p.category === cat && matches(p, q);
+        }));
+        showPopular = false;
+      } else {
+        list = GRID_PLANS.filter(function (p) {
+          if (cat !== "all" && p.category !== cat) return false;
+          return matches(p, q);
+        });
+        showPopular = !!(popular && popularRoot && (cat === "all" || cat === "featured") && matches(popular, q));
+      }
       if (popularRoot) {
         popularRoot.innerHTML = showPopular ? popularBlock(popular) : "";
         popularRoot.hidden = !showPopular;
